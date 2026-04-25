@@ -483,8 +483,13 @@
         }
 
         function consumeFood() {
-            gameState.food -= config.foodConsumeAmount;
+            const foodConsumed = gameState.survivors * config.foodConsumeAmount;
+            gameState.food -= foodConsumed;
             if (gameState.food < 0) gameState.food = 0;
+            
+            if (foodConsumed > 0) {
+                addEvent(`${gameState.survivors} 个幸存者消耗了 ${foodConsumed} 个食物。`);
+            }
         }
 
         function addWood() {
