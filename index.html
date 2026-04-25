@@ -1408,12 +1408,15 @@
         }
 
         function addSurvivor() {
-            if (gameState.wood >= config.survivorCost) {
-                gameState.wood -= config.survivorCost;
-                gameState.survivors++;
-                addEvent(`你用 ${config.survivorCost} 个木材招募了一名新幸存者！现在有 ${gameState.survivors} 个幸存者。`);
-                updateDisplay();
+            if (gameState.wood < config.survivorCost) {
+                addEvent(`❌ 木材不足！需要 ${config.survivorCost} 木材。`);
+                return;
             }
+            
+            gameState.wood -= config.survivorCost;
+            gameState.survivors++;
+            addEvent(`你用 ${config.survivorCost} 个木材招募了一名新幸存者！现在有 ${gameState.survivors} 个幸存者。`);
+            updateDisplay();
         }
 
         function consumeFood() {
@@ -1427,60 +1430,91 @@
         }
 
         function addWood() {
-            if (gameState.wood >= 1 && gameState.fireTime > 0) {
-                gameState.wood--;
-                gameState.fireTime += config.addWoodTime;
-                addEvent(`🔥 你添了一些柴，火堆时间增加了 ${config.addWoodTime} 秒。`);
-                updateDisplay();
-                triggerFireBounce();
+            if (gameState.wood < 1) {
+                addEvent('❌ 木材不足，无法添柴！');
+                return;
             }
+            if (gameState.fireTime <= 0) {
+                addEvent('❌ 火堆已经熄灭，无法添柴！');
+                return;
+            }
+            
+            gameState.wood--;
+            gameState.fireTime += config.addWoodTime;
+            addEvent(`🔥 你添了一些柴，火堆时间增加了 ${config.addWoodTime} 秒。`);
+            updateDisplay();
+            triggerFireBounce();
         }
 
         function addIce() {
             // 只能在火堆时间低于20秒时加一次冰块
-            if (gameState.fireTime <= config.iceAddThreshold && gameState.fireTime > 0 && gameState.canAddIce) {
-                gameState.canAddIce = false;
-                
-                // 加5个冰块
-                for (let i = 0; i < config.iceAddAmount; i++) {
-                    gameState.ice++;
-                    gameState.iceQueue.push(config.iceToWaterTime);
-                }
-                
-                addEvent(`❄️ 你在火堆旁放置了 ${config.iceAddAmount} 个冰块，每个 ${config.iceToWaterTime} 秒后化为水源。`);
-                updateDisplay();
+            if (gameState.fireTime <= 0) {
+                addEvent('❌ 火堆已经熄灭，无法加冰块！');
+                return;
             }
+            if (gameState.fireTime > config.iceAddThreshold) {
+                addEvent('❌ 火堆时间高于20秒，无法加冰块！');
+                return;
+            }
+            if (!gameState.canAddIce) {
+                addEvent('❌ 这次火堆周期已经加过冰块了！');
+                return;
+            }
+            
+            gameState.canAddIce = false;
+            
+            // 加5个冰块
+            for (let i = 0; i < config.iceAddAmount; i++) {
+                gameState.ice++;
+                gameState.iceQueue.push(config.iceToWaterTime);
+            }
+            
+            addEvent(`❄️ 你在火堆旁放置了 ${config.iceAddAmount} 个冰块，每个 ${config.iceToWaterTime} 秒后化为水源。`);
+            updateDisplay();
         }
 
         function useHerbs() {
-            if (gameState.herbs >= 1 && gameState.madness > 0) {
-                gameState.herbs--;
-                gameState.madness -= config.madnessDecreasePerHerb;
-                gameState.madness = Math.max(0, gameState.madness);
-                addEvent(`🌿 你使用了草药，疯狂值降低 ${config.madnessDecreasePerHerb} 点。`);
-                updateDisplay();
+            if (gameState.herbs < 1) {
+                addEvent('❌ 没有草药可用！');
+                return;
             }
+            if (gameState.madness <= 0) {
+                addEvent('❌ 疯狂值已经为0，不需要使用草药！');
+                return;
+            }
+            
+            gameState.herbs--;
+            gameState.madness -= config.madnessDecreasePerHerb;
+            gameState.madness = Math.max(0, gameState.madness);
+            addEvent(`🌿 你使用了草药，疯狂值降低 ${config.madnessDecreasePerHerb} 点。`);
+            updateDisplay();
         }
 
         function tradeWaterForWood() {
-            if (gameState.water >= config.waterToWoodRate) {
-                gameState.water -= config.waterToWoodRate;
-                gameState.wood += config.waterToWoodAmount;
-                addEvent(`💧 你用 ${config.waterToWoodRate} 水源换来了 ${config.waterToWoodAmount} 木材。`);
-                updateDisplay();
+            if (gameState.water < config.waterToWoodRate) {
+                addEvent(`❌ 水源不足！需要 ${config.waterToWoodRate} 水源。`);
+                return;
             }
+            
+            gameState.water -= config.waterToWoodRate;
+            gameState.wood += config.waterToWoodAmount;
+            addEvent(`💧 你用 ${config.waterToWoodRate} 水源换来了 ${config.waterToWoodAmount} 木材。`);
+            updateDisplay();
         }
 
         function tradeWoodForFood(smallTrade = true) {
             const woodNeeded = smallTrade ? config.tradeSmallWood : config.tradeSmallWood * 2;
             const foodGained = smallTrade ? config.tradeSmallFood : config.tradeSmallFood * 2 + 1;
 
-            if (gameState.wood >= woodNeeded) {
-                gameState.wood -= woodNeeded;
-                gameState.food += foodGained;
-                addEvent(`🪵 你用 ${woodNeeded} 个木材换来了 ${foodGained} 个食物！`);
-                updateDisplay();
+            if (gameState.wood < woodNeeded) {
+                addEvent(`❌ 木材不足！需要 ${woodNeeded} 木材。`);
+                return;
             }
+            
+            gameState.wood -= woodNeeded;
+            gameState.food += foodGained;
+            addEvent(`🪵 你用 ${woodNeeded} 个木材换来了 ${foodGained} 个食物！`);
+            updateDisplay();
         }
 
         function checkSanity() {
@@ -1550,25 +1584,47 @@
         }
 
         function buildCabin() {
-            if (!gameState.hasCabin && gameState.wood >= config.cabinCostWood && gameState.water >= config.cabinCostWater) {
-                gameState.wood -= config.cabinCostWood;
-                gameState.water -= config.cabinCostWater;
-                gameState.hasCabin = true;
-                addEvent(`🏠 你建造了一座木屋！`);
-                addEvent('木屋效果：火焰消耗减半、理智下降减半、每天+3食物');
-                updateDisplay();
+            if (gameState.hasCabin) {
+                addEvent('❌ 木屋已经建造过了！');
+                return;
             }
+            if (gameState.wood < config.cabinCostWood) {
+                addEvent(`❌ 木材不足！需要 ${config.cabinCostWood} 木材。`);
+                return;
+            }
+            if (gameState.water < config.cabinCostWater) {
+                addEvent(`❌ 水源不足！需要 ${config.cabinCostWater} 水源。`);
+                return;
+            }
+            
+            gameState.wood -= config.cabinCostWood;
+            gameState.water -= config.cabinCostWater;
+            gameState.hasCabin = true;
+            addEvent(`🏠 你建造了一座木屋！`);
+            addEvent('木屋效果：火焰消耗减半、理智下降减半、每天+3食物');
+            updateDisplay();
         }
 
         function buildFarm() {
-            if (!gameState.hasFarm && gameState.wood >= config.farmCostWood && gameState.water >= config.farmCostWater) {
-                gameState.wood -= config.farmCostWood;
-                gameState.water -= config.farmCostWater;
-                gameState.hasFarm = true;
-                addEvent(`🌾 你建造了一片稻田！`);
-                addEvent('稻田效果：每天生产 2食物 + 1草药');
-                updateDisplay();
+            if (gameState.hasFarm) {
+                addEvent('❌ 稻田已经建造过了！');
+                return;
             }
+            if (gameState.wood < config.farmCostWood) {
+                addEvent(`❌ 木材不足！需要 ${config.farmCostWood} 木材。`);
+                return;
+            }
+            if (gameState.water < config.farmCostWater) {
+                addEvent(`❌ 水源不足！需要 ${config.farmCostWater} 水源。`);
+                return;
+            }
+            
+            gameState.wood -= config.farmCostWood;
+            gameState.water -= config.farmCostWater;
+            gameState.hasFarm = true;
+            addEvent(`🌾 你建造了一片稻田！`);
+            addEvent('稻田效果：每天生产 2食物 + 1草药');
+            updateDisplay();
         }
 
         function triggerRandomEvent() {
