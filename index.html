@@ -53,9 +53,19 @@
 
         .status-panel {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(3, 1fr);
             gap: 15px;
             margin-bottom: 25px;
+        }
+
+        .add-survivor-btn {
+            background-color: #9b59b6;
+            color: white;
+        }
+
+        .add-survivor-btn:hover:not(:disabled) {
+            background-color: #8e44ad;
+            transform: translateY(-2px);
         }
 
         .status-item {
@@ -275,10 +285,15 @@
                 <div class="status-label">食物</div>
                 <div class="status-value" id="food-count">10</div>
             </div>
+            <div class="status-item">
+                <div class="status-label">幸存者</div>
+                <div class="status-value" id="survivor-count">1</div>
+            </div>
         </div>
         
         <div class="game-controls">
             <button class="add-wood-btn" id="add-wood-btn">添柴 (消耗1木材)</button>
+            <button class="add-survivor-btn" id="add-survivor-btn">招募幸存者 (消耗10木材)</button>
         </div>
         
         <div class="event-log">
@@ -304,10 +319,12 @@
             fireTime: 60,
             wood: 10,
             food: 10,
+            survivors: 1,
             day: 1,
             isNight: false,
             dayCycleTimer: 0,
             woodGatherTimer: 0,
+            survivorWoodTimer: 0,
             foodConsumeTimer: 0,
             eventTimer: 0,
             isGameOver: false
@@ -317,9 +334,11 @@
         const fireTimeEl = document.getElementById('fire-time');
         const woodCountEl = document.getElementById('wood-count');
         const foodCountEl = document.getElementById('food-count');
+        const survivorCountEl = document.getElementById('survivor-count');
         const dayCountEl = document.getElementById('day-count');
         const dayIndicator = document.getElementById('day-indicator');
         const addWoodBtn = document.getElementById('add-wood-btn');
+        const addSurvivorBtn = document.getElementById('add-survivor-btn');
         const eventList = document.getElementById('event-list');
         const gameOverScreen = document.getElementById('game-over-screen');
         const gameOverReason = document.getElementById('game-over-reason');
@@ -331,6 +350,9 @@
             dayCycleSeconds: 30, // 白天/夜晚各30秒
             woodGatherInterval: 5, // 每5秒获得木材
             woodGatherAmount: 1,
+            survivorWoodInterval: 10, // 每个幸存者每10秒获得木材
+            survivorWoodAmount: 1,
+            survivorCost: 10, // 招募幸存者需要的木材数量
             foodConsumeInterval: 8, // 每8秒消耗食物
             foodConsumeAmount: 1,
             nightFireConsumeMultiplier: 2, // 夜晚火堆消耗倍数
@@ -348,7 +370,9 @@
             { type: 'bad', text: '你的食物被淋湿了一部分！', effect: { food: -2 } },
             { type: 'bad', text: '一阵风吹灭了一些火苗！', effect: { fireTime: -10 } },
             { type: 'good', text: '你遇到了友好的幸存者，他们分享了一些资源！', effect: { wood: 2, food: 2 } },
-            { type: 'bad', text: '暴风雨来袭，火堆受到影响！', effect: { fireTime: -15 } }
+            { type: 'bad', text: '暴风雨来袭，火堆受到影响！', effect: { fireTime: -15 } },
+            { type: 'good', text: '一名迷路的幸存者加入了你的队伍！', effect: { survivors: 1 } },
+            { type: 'bad', text: '一名幸存者因为恐惧离开了你的队伍...', effect: { survivors: -1 } }
         ];
 
         // 游戏循环
@@ -371,6 +395,7 @@
             // 更新各种计时器
             gameState.dayCycleTimer++;
             gameState.woodGatherTimer++;
+            gameState.survivorWoodTimer++;
             gameState.foodConsumeTimer++;
             gameState.eventTimer++;
 
@@ -384,6 +409,12 @@
             if (gameState.woodGatherTimer >= config.woodGatherInterval) {
                 gameState.woodGatherTimer = 0;
                 gatherWood();
+            }
+
+            // 幸存者获得木材
+            if (gameState.survivorWoodTimer >= config.survivorWoodInterval) {
+                gameState.survivorWoodTimer = 0;
+                survivorGatherWood();
             }
 
             // 消耗食物
@@ -434,6 +465,23 @@
             addEvent(`你收集了 ${config.woodGatherAmount} 个木材。`);
         }
 
+        function survivorGatherWood() {
+            const woodGathered = gameState.survivors * config.survivorWoodAmount;
+            if (woodGathered > 0) {
+                gameState.wood += woodGathered;
+                addEvent(`${gameState.survivors} 个幸存者收集了 ${woodGathered} 个木材。`);
+            }
+        }
+
+        function addSurvivor() {
+            if (gameState.wood >= config.survivorCost) {
+                gameState.wood -= config.survivorCost;
+                gameState.survivors++;
+                addEvent(`你用 ${config.survivorCost} 个木材招募了一名新幸存者！现在有 ${gameState.survivors} 个幸存者。`);
+                updateDisplay();
+            }
+        }
+
         function consumeFood() {
             gameState.food -= config.foodConsumeAmount;
             if (gameState.food < 0) gameState.food = 0;
@@ -468,6 +516,11 @@
                 gameState.fireTime += event.effect.fireTime;
                 if (gameState.fireTime < 0) gameState.fireTime = 0;
             }
+            
+            if (event.effect.survivors) {
+                gameState.survivors += event.effect.survivors;
+                if (gameState.survivors < 0) gameState.survivors = 0;
+            }
         }
 
         function checkGameOver() {
@@ -499,10 +552,12 @@
                 fireTime: 60,
                 wood: 10,
                 food: 10,
+                survivors: 1,
                 day: 1,
                 isNight: false,
                 dayCycleTimer: 0,
                 woodGatherTimer: 0,
+                survivorWoodTimer: 0,
                 foodConsumeTimer: 0,
                 eventTimer: 0,
                 isGameOver: false
@@ -543,14 +598,17 @@
             fireTimeEl.textContent = Math.max(0, gameState.fireTime);
             woodCountEl.textContent = gameState.wood;
             foodCountEl.textContent = gameState.food;
+            survivorCountEl.textContent = gameState.survivors;
             dayCountEl.textContent = gameState.day;
             
             // 更新按钮状态
             addWoodBtn.disabled = gameState.wood <= 0 || gameState.fireTime <= 0;
+            addSurvivorBtn.disabled = gameState.wood < config.survivorCost;
         }
 
         // 事件监听
         addWoodBtn.addEventListener('click', addWood);
+        addSurvivorBtn.addEventListener('click', addSurvivor);
         restartBtn.addEventListener('click', restartGame);
 
         // 初始化游戏
