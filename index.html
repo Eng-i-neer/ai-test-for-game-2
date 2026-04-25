@@ -571,14 +571,273 @@
         .dual-progress .progress-container {
             margin-bottom: 0;
         }
+
+        .mode-selection-screen {
+            display: flex;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .mode-selection-content {
+            background-color: #2c3e50;
+            border-radius: 20px;
+            padding: 50px;
+            text-align: center;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.8);
+            border: 2px solid #4a6fa5;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .mode-selection-content h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #f39c12;
+        }
+
+        .mode-selection-content p {
+            font-size: 14px;
+            color: #b0c4de;
+            margin-bottom: 40px;
+        }
+
+        .mode-button {
+            display: block;
+            width: 100%;
+            padding: 20px 30px;
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .mode-button:last-child {
+            margin-bottom: 0;
+        }
+
+        .mode-button.normal {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .mode-button.normal:hover {
+            background-color: #2980b9;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.5);
+        }
+
+        .mode-button.learning {
+            background: linear-gradient(135deg, #f39c12, #e74c3c);
+            color: white;
+        }
+
+        .mode-button.learning:hover {
+            background: linear-gradient(135deg, #e67e22, #c0392b);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(243, 156, 18, 0.5);
+        }
+
+        .mode-button:active {
+            transform: translateY(0);
+        }
+
+        .word-card-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+
+        .word-card-overlay.show {
+            display: flex;
+        }
+
+        .word-card {
+            background-color: #2c3e50;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.8);
+            border: 2px solid #4a6fa5;
+            max-width: 450px;
+            width: 90%;
+        }
+
+        .word-card h3 {
+            font-size: 14px;
+            color: #b0c4de;
+            margin-bottom: 20px;
+        }
+
+        .word-card .word {
+            font-size: 42px;
+            font-weight: bold;
+            color: #f39c12;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+        }
+
+        .word-card .word-phonetic {
+            font-size: 16px;
+            color: #95a5a6;
+            margin-bottom: 20px;
+        }
+
+        .word-card .options {
+            display: grid;
+            gap: 15px;
+        }
+
+        .word-card .option-btn {
+            background-color: #34495e;
+            color: #e0e0e0;
+            padding: 18px;
+            font-size: 15px;
+            border: 2px solid #4a6fa5;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .word-card .option-btn:hover {
+            background-color: #4a6fa5;
+            transform: translateY(-2px);
+        }
+
+        .word-card .option-btn:active {
+            transform: translateY(0);
+        }
+
+        .word-card .option-btn.correct {
+            background-color: #27ae60;
+            border-color: #27ae60;
+            color: white;
+        }
+
+        .word-card .option-btn.wrong {
+            background-color: #e74c3c;
+            border-color: #e74c3c;
+            color: white;
+        }
+
+        .word-card .result-message {
+            margin-top: 20px;
+            font-size: 16px;
+            font-weight: bold;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .word-card .result-message.success {
+            background-color: rgba(39, 174, 96, 0.3);
+            color: #27ae60;
+        }
+
+        .word-card .result-message.failure {
+            background-color: rgba(231, 76, 60, 0.3);
+            color: #e74c3c;
+        }
+
+        .word-card .action-info {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #95a5a6;
+        }
+
+        .word-card .close-btn {
+            margin-top: 20px;
+            background-color: #555555;
+            color: white;
+            padding: 12px 30px;
+            font-size: 14px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .word-card .close-btn:hover {
+            background-color: #666666;
+        }
+
+        .mode-badge {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .mode-badge.normal-mode {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .mode-badge.learning-mode {
+            background: linear-gradient(135deg, #f39c12, #e74c3c);
+            color: white;
+        }
+
+        .mode-badge.hidden {
+            display: none;
+        }
     </style>
 </head>
 <body>
+    <div class="mode-badge hidden" id="mode-badge"></div>
+    
+    <div class="mode-selection-screen" id="mode-selection-screen">
+        <div class="mode-selection-content">
+            <h1>🔥 生存小游戏</h1>
+            <p>选择游戏模式开始你的冒险</p>
+            <button class="mode-button normal" id="normal-mode-btn">
+                🎮 普通模式
+                <br><small>直接玩游戏，无需答题</small>
+            </button>
+            <button class="mode-button learning" id="learning-mode-btn">
+                📚 学习模式
+                <br><small>每次操作都需要答对单词</small>
+            </button>
+        </div>
+    </div>
+
+    <div class="word-card-overlay" id="word-card-overlay">
+        <div class="word-card">
+            <h3 id="word-card-action">请选择正确的释义</h3>
+            <div class="word" id="word-card-word"></div>
+            <div class="word-phonetic" id="word-card-phonetic"></div>
+            <div class="options" id="word-card-options"></div>
+            <div class="result-message" id="word-card-result" style="display: none;"></div>
+            <div class="action-info" id="word-card-action-info" style="display: none;"></div>
+            <button class="close-btn" id="word-card-close-btn" style="display: none;">关闭</button>
+        </div>
+    </div>
+
     <div class="game-container">
         <h1>生存小游戏</h1>
         
         <div class="latest-event" id="latest-event">
-            游戏开始了！注意保持火堆燃烧和食物充足。
+            选择游戏模式开始！
         </div>
         
         <div class="game-rules">
@@ -797,6 +1056,78 @@
         const gameOverReason = document.getElementById('game-over-reason');
         const survivalDays = document.getElementById('survival-days');
         const restartBtn = document.getElementById('restart-btn');
+
+        // 模式选择和单词卡片相关的DOM元素
+        const modeSelectionScreen = document.getElementById('mode-selection-screen');
+        const normalModeBtn = document.getElementById('normal-mode-btn');
+        const learningModeBtn = document.getElementById('learning-mode-btn');
+        const modeBadge = document.getElementById('mode-badge');
+        
+        const wordCardOverlay = document.getElementById('word-card-overlay');
+        const wordCardAction = document.getElementById('word-card-action');
+        const wordCardWord = document.getElementById('word-card-word');
+        const wordCardPhonetic = document.getElementById('word-card-phonetic');
+        const wordCardOptions = document.getElementById('word-card-options');
+        const wordCardResult = document.getElementById('word-card-result');
+        const wordCardActionInfo = document.getElementById('word-card-action-info');
+        const wordCardCloseBtn = document.getElementById('word-card-close-btn');
+
+        // 游戏模式：'normal' 普通模式, 'learning' 学习模式
+        let gameMode = null;
+        
+        // 当前等待执行的回调（用于单词测试成功后执行）
+        let pendingActionCallback = null;
+        let pendingActionInfo = '';
+
+        // 单词库（英语单词-中文释义）
+        const vocabulary = [
+            { word: 'survive', phonetic: '/sərˈvaɪv/', meaning: '生存；幸存', options: ['生存；幸存', '繁荣；发展', '战斗；斗争', '逃跑；逃离'] },
+            { word: 'fire', phonetic: '/ˈfaɪər/', meaning: '火；火焰', options: ['火；火焰', '水；液体', '空气；气体', '土；土壤'] },
+            { word: 'wood', phonetic: '/wʊd/', meaning: '木材；木头', options: ['木材；木头', '金属；钢铁', '塑料；塑胶', '玻璃；玻璃制品'] },
+            { word: 'food', phonetic: '/fuːd/', meaning: '食物；食品', options: ['食物；食品', '饮料；饮品', '药物；药品', '燃料；燃料'] },
+            { word: 'water', phonetic: '/ˈwɔːtər/', meaning: '水；海水', options: ['水；海水', '火；火焰', '风；气流', '土；土壤'] },
+            { word: 'ice', phonetic: '/aɪs/', meaning: '冰；冰块', options: ['冰；冰块', '水；液体', '蒸汽；水蒸气', '雪；雪花'] },
+            { word: 'cabin', phonetic: '/ˈkæbɪn/', meaning: '小屋；木屋', options: ['小屋；木屋', '宫殿；城堡', '公寓；套房', '帐篷；帐棚'] },
+            { word: 'farm', phonetic: '/fɑːrm/', meaning: '农场；农田', options: ['农场；农田', '工厂；制造厂', '商店；店铺', '学校；学院'] },
+            { word: 'herb', phonetic: '/ɜːrb/', meaning: '草药；草本植物', options: ['草药；草本植物', '树木；乔木', '灌木；灌木丛', '花朵；花卉'] },
+            { word: 'survivor', phonetic: '/sərˈvaɪvər/', meaning: '幸存者；生还者', options: ['幸存者；生还者', '胜利者；获胜者', '失败者；输家', '战士；士兵'] },
+            { word: 'sanity', phonetic: '/ˈsænəti/', meaning: '理智；心智健全', options: ['理智；心智健全', '疯狂；精神错乱', '愤怒；怒火', '悲伤；悲痛'] },
+            { word: 'loneliness', phonetic: '/ˈloʊnlinəs/', meaning: '孤独；寂寞', options: ['孤独；寂寞', '快乐；幸福', '愤怒；怒火', '恐惧；害怕'] },
+            { word: 'madness', phonetic: '/ˈmædnəs/', meaning: '疯狂；精神错乱', options: ['疯狂；精神错乱', '理智；心智健全', '平静；宁静', '快乐；幸福'] },
+            { word: 'day', phonetic: '/deɪ/', meaning: '白天；一天', options: ['白天；一天', '夜晚；晚上', '早晨；清晨', '黄昏；傍晚'] },
+            { word: 'night', phonetic: '/naɪt/', meaning: '夜晚；晚上', options: ['夜晚；晚上', '白天；一天', '早晨；清晨', '黄昏；傍晚'] },
+            { word: 'warm', phonetic: '/wɔːrm/', meaning: '温暖的；暖和的', options: ['温暖的；暖和的', '寒冷的；冷的', '炎热的；热的', '凉爽的；凉的'] },
+            { word: 'cold', phonetic: '/koʊld/', meaning: '寒冷的；冷的', options: ['寒冷的；冷的', '温暖的；暖和的', '炎热的；热的', '凉爽的；凉的'] },
+            { word: 'hungry', phonetic: '/ˈhʌŋɡri/', meaning: '饥饿的；渴望的', options: ['饥饿的；渴望的', '饱的；满的', '口渴的；口干的', '疲倦的；疲劳的'] },
+            { word: 'thirsty', phonetic: '/ˈθɜːrsti/', meaning: '口渴的；口干的', options: ['口渴的；口干的', '饱的；满的', '饥饿的；渴望的', '疲倦的；疲劳的'] },
+            { word: 'safe', phonetic: '/seɪf/', meaning: '安全的；平安的', options: ['安全的；平安的', '危险的；不安全的', '快速的；迅速的', '缓慢的；慢的'] },
+            { word: 'danger', phonetic: '/ˈdeɪndʒər/', meaning: '危险；风险', options: ['危险；风险', '安全；平安', '机会；机遇', '挑战；困难'] },
+            { word: 'help', phonetic: '/help/', meaning: '帮助；协助', options: ['帮助；协助', '阻碍；妨碍', '攻击；进攻', '防御；防守'] },
+            { word: 'rescue', phonetic: '/ˈreskjuː/', meaning: '营救；救援', options: ['营救；救援', '遗弃；抛弃', '攻击；进攻', '逃跑；逃离'] },
+            { word: 'shelter', phonetic: '/ˈʃeltər/', meaning: '庇护所；避难所', options: ['庇护所；避难所', '暴露；显露', '攻击；进攻', '逃跑；逃离'] },
+            { word: 'supply', phonetic: '/səˈplaɪ/', meaning: '补给；供应', options: ['补给；供应', '消耗；耗尽', '浪费；挥霍', '储存；存储'] },
+            { word: 'gather', phonetic: '/ˈɡæðər/', meaning: '收集；聚集', options: ['收集；聚集', '分散；散开', '攻击；进攻', '逃跑；逃离'] },
+            { word: 'hunt', phonetic: '/hʌnt/', meaning: '打猎；搜寻', options: ['打猎；搜寻', '逃跑；逃离', '隐藏；躲藏', '睡觉；休息'] },
+            { word: 'explore', phonetic: '/ɪkˈsplɔːr/', meaning: '探索；探险', options: ['探索；探险', '隐藏；躲藏', '攻击；进攻', '逃跑；逃离'] },
+            { word: 'build', phonetic: '/bɪld/', meaning: '建造；建立', options: ['建造；建立', '破坏；摧毁', '修理；修复', '移动；搬运'] },
+            { word: 'destroy', phonetic: '/dɪˈstrɔɪ/', meaning: '破坏；摧毁', options: ['破坏；摧毁', '建造；建立', '修理；修复', '移动；搬运'] },
+            { word: 'repair', phonetic: '/rɪˈper/', meaning: '修理；修复', options: ['修理；修复', '破坏；摧毁', '建造；建立', '移动；搬运'] },
+            { word: 'trade', phonetic: '/treɪd/', meaning: '交易；贸易', options: ['交易；贸易', '赠送；捐赠', '偷窃；盗窃', '丢失；失去'] },
+            { word: 'share', phonetic: '/ʃer/', meaning: '分享；共享', options: ['分享；共享', '独占；独享', '偷窃；盗窃', '丢失；失去'] },
+            { word: 'steal', phonetic: '/stiːl/', meaning: '偷窃；盗窃', options: ['偷窃；盗窃', '赠送；捐赠', '分享；共享', '获得；得到'] },
+            { word: 'gain', phonetic: '/ɡeɪn/', meaning: '获得；得到', options: ['获得；得到', '丢失；失去', '赠送；捐赠', '分享；共享'] },
+            { word: 'lose', phonetic: '/luːz/', meaning: '丢失；失去', options: ['丢失；失去', '获得；得到', '赠送；捐赠', '分享；共享'] },
+            { word: 'panic', phonetic: '/ˈpænɪk/', meaning: '恐慌；惊慌', options: ['恐慌；惊慌', '平静；宁静', '快乐；幸福', '悲伤；悲痛'] },
+            { word: 'calm', phonetic: '/kɑːm/', meaning: '平静的；宁静的', options: ['平静的；宁静的', '恐慌的；惊慌的', '愤怒的；发火的', '悲伤的；悲痛的'] },
+            { word: 'hope', phonetic: '/hoʊp/', meaning: '希望；期望', options: ['希望；期望', '绝望；失望', '恐惧；害怕', '愤怒；怒火'] },
+            { word: 'despair', phonetic: '/dɪˈsper/', meaning: '绝望；失望', options: ['绝望；失望', '希望；期望', '快乐；幸福', '平静；宁静'] },
+            { word: 'courage', phonetic: '/ˈkɜːrɪdʒ/', meaning: '勇气；胆量', options: ['勇气；胆量', '恐惧；害怕', '悲伤；悲痛', '愤怒；怒火'] },
+            { word: 'fear', phonetic: '/fɪr/', meaning: '恐惧；害怕', options: ['恐惧；害怕', '勇气；胆量', '快乐；幸福', '平静；宁静'] },
+            { word: 'strength', phonetic: '/streŋθ/', meaning: '力量；力气', options: ['力量；力气', '弱点；缺点', '快乐；幸福', '悲伤；悲痛'] },
+            { word: 'weakness', phonetic: '/ˈwiːknəs/', meaning: '弱点；缺点', options: ['弱点；缺点', '力量；力气', '勇气；胆量', '恐惧；害怕'] },
+            { word: 'victory', phonetic: '/ˈvɪktəri/', meaning: '胜利；成功', options: ['胜利；成功', '失败；失利', '平局；不分胜负', '放弃；投降'] },
+            { word: 'defeat', phonetic: '/dɪˈfiːt/', meaning: '失败；失利', options: ['失败；失利', '胜利；成功', '平局；不分胜负', '放弃；投降'] }
+        ];
 
         // 游戏配置 - 添加初始火堆时间用于计算发光效果
         const initialFireTime = 60;
@@ -1464,20 +1795,318 @@
             }, 300);
         }
 
-        addWoodBtn.addEventListener('click', addWood);
-        addIceBtn.addEventListener('click', addIce);
-        addSurvivorBtn.addEventListener('click', addSurvivor);
-        useHerbBtn.addEventListener('click', useHerbs);
-        buildCabinBtn.addEventListener('click', buildCabin);
-        buildFarmBtn.addEventListener('click', buildFarm);
-        tradeWaterWoodBtn.addEventListener('click', tradeWaterForWood);
-        tradeWoodFoodBtn.addEventListener('click', function() {
-            tradeWoodForFood(true);
-        });
-        restartBtn.addEventListener('click', restartGame);
+        // ============================================
+        // 学习模式相关函数
+        // ============================================
 
+        // 启动普通模式
+        function startNormalMode() {
+            gameMode = 'normal';
+            modeSelectionScreen.style.display = 'none';
+            modeBadge.classList.remove('hidden');
+            modeBadge.classList.remove('learning-mode');
+            modeBadge.classList.add('normal-mode');
+            modeBadge.textContent = '🎮 普通模式';
+            
+            latestEventEl.textContent = '游戏开始了！注意保持火堆燃烧和食物充足。';
+            addEvent('游戏开始了！注意保持火堆燃烧和食物充足。');
+            
+            updateDisplay();
+            startGameLoop();
+        }
+
+        // 启动学习模式
+        function startLearningMode() {
+            gameMode = 'learning';
+            modeSelectionScreen.style.display = 'none';
+            modeBadge.classList.remove('hidden');
+            modeBadge.classList.remove('normal-mode');
+            modeBadge.classList.add('learning-mode');
+            modeBadge.textContent = '📚 学习模式';
+            
+            latestEventEl.textContent = '游戏开始了！每次操作都需要答对单词！';
+            addEvent('游戏开始了！学习模式：每次操作都需要答对单词！');
+            
+            updateDisplay();
+            startGameLoop();
+        }
+
+        // 打乱数组（Fisher-Yates洗牌算法）
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        // 显示单词卡片
+        function showWordCard(actionInfo, callback) {
+            // 保存等待执行的回调
+            pendingActionCallback = callback;
+            pendingActionInfo = actionInfo;
+
+            // 随机选择一个单词
+            const randomIndex = Math.floor(Math.random() * vocabulary.length);
+            const wordData = vocabulary[randomIndex];
+
+            // 显示单词信息
+            wordCardAction.textContent = `执行操作：${actionInfo}`;
+            wordCardWord.textContent = wordData.word;
+            wordCardPhonetic.textContent = wordData.phonetic;
+
+            // 准备选项（打乱顺序）
+            const correctAnswer = wordData.meaning;
+            const allOptions = [...wordData.options];
+            const shuffledOptions = shuffleArray(allOptions);
+
+            // 清空选项容器
+            wordCardOptions.innerHTML = '';
+
+            // 添加选项按钮
+            shuffledOptions.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = `${String.fromCharCode(65 + index)}. ${option}`;
+                btn.dataset.option = option;
+                btn.dataset.correct = option === correctAnswer;
+                
+                btn.addEventListener('click', function() {
+                    handleWordAnswer(this);
+                });
+                
+                wordCardOptions.appendChild(btn);
+            });
+
+            // 重置结果显示
+            wordCardResult.style.display = 'none';
+            wordCardActionInfo.style.display = 'none';
+            wordCardCloseBtn.style.display = 'none';
+
+            // 显示单词卡片
+            wordCardOverlay.classList.add('show');
+        }
+
+        // 处理单词答案
+        function handleWordAnswer(clickedBtn) {
+            const isCorrect = clickedBtn.dataset.correct === 'true';
+            const correctAnswer = document.querySelector('.option-btn[data-correct="true"]');
+
+            // 禁用所有按钮
+            const allButtons = wordCardOptions.querySelectorAll('.option-btn');
+            allButtons.forEach(btn => {
+                btn.disabled = true;
+                if (btn.dataset.correct === 'true') {
+                    btn.classList.add('correct');
+                }
+            });
+
+            if (isCorrect) {
+                // 答对了
+                clickedBtn.classList.add('correct');
+                wordCardResult.textContent = '✅ 回答正确！操作成功！';
+                wordCardResult.className = 'result-message success';
+                wordCardResult.style.display = 'block';
+                
+                wordCardActionInfo.textContent = `即将执行：${pendingActionInfo}`;
+                wordCardActionInfo.style.display = 'block';
+
+                // 延迟执行回调，让用户看到结果
+                setTimeout(() => {
+                    closeWordCard();
+                    if (pendingActionCallback) {
+                        pendingActionCallback();
+                        pendingActionCallback = null;
+                    }
+                }, 800);
+            } else {
+                // 答错了
+                clickedBtn.classList.add('wrong');
+                wordCardResult.textContent = '❌ 回答错误！无法执行操作。';
+                wordCardResult.className = 'result-message failure';
+                wordCardResult.style.display = 'block';
+                
+                wordCardActionInfo.textContent = `操作失败：${pendingActionInfo}`;
+                wordCardActionInfo.style.display = 'block';
+
+                // 显示关闭按钮
+                wordCardCloseBtn.style.display = 'inline-block';
+                
+                // 清空回调
+                pendingActionCallback = null;
+            }
+        }
+
+        // 关闭单词卡片
+        function closeWordCard() {
+            wordCardOverlay.classList.remove('show');
+            pendingActionCallback = null;
+            pendingActionInfo = '';
+        }
+
+        // ============================================
+        // 包装按钮点击事件（学习模式需要先通过单词测试）
+        // ============================================
+
+        function handleAddWoodClick() {
+            if (gameMode === 'normal') {
+                addWood();
+            } else if (gameMode === 'learning') {
+                if (gameState.wood >= 1 && gameState.fireTime > 0) {
+                    showWordCard('添柴（消耗1木材，增加火堆时间）', addWood);
+                }
+            }
+        }
+
+        function handleAddIceClick() {
+            if (gameMode === 'normal') {
+                addIce();
+            } else if (gameMode === 'learning') {
+                if (gameState.fireTime <= config.iceAddThreshold && gameState.fireTime > 0 && gameState.canAddIce) {
+                    showWordCard('加冰块（获得5冰块，3秒后化为水源）', addIce);
+                }
+            }
+        }
+
+        function handleAddSurvivorClick() {
+            if (gameMode === 'normal') {
+                addSurvivor();
+            } else if (gameMode === 'learning') {
+                if (gameState.wood >= config.survivorCost) {
+                    showWordCard('招募幸存者（消耗10木材）', addSurvivor);
+                }
+            }
+        }
+
+        function handleUseHerbsClick() {
+            if (gameMode === 'normal') {
+                useHerbs();
+            } else if (gameMode === 'learning') {
+                if (gameState.herbs >= 1 && gameState.madness > 0) {
+                    showWordCard('使用草药（降低疯狂值）', useHerbs);
+                }
+            }
+        }
+
+        function handleBuildCabinClick() {
+            if (gameMode === 'normal') {
+                buildCabin();
+            } else if (gameMode === 'learning') {
+                if (!gameState.hasCabin && gameState.wood >= config.cabinCostWood && gameState.water >= config.cabinCostWater) {
+                    showWordCard('建造木屋（30木材 + 10水源）', buildCabin);
+                }
+            }
+        }
+
+        function handleBuildFarmClick() {
+            if (gameMode === 'normal') {
+                buildFarm();
+            } else if (gameMode === 'learning') {
+                if (!gameState.hasFarm && gameState.wood >= config.farmCostWood && gameState.water >= config.farmCostWater) {
+                    showWordCard('建造稻田（20木材 + 5水源）', buildFarm);
+                }
+            }
+        }
+
+        function handleTradeWaterWoodClick() {
+            if (gameMode === 'normal') {
+                tradeWaterForWood();
+            } else if (gameMode === 'learning') {
+                if (gameState.water >= config.waterToWoodRate) {
+                    showWordCard('交易：5水源 → 8木材', tradeWaterForWood);
+                }
+            }
+        }
+
+        function handleTradeWoodFoodClick() {
+            if (gameMode === 'normal') {
+                tradeWoodForFood(true);
+            } else if (gameMode === 'learning') {
+                if (gameState.wood >= config.tradeSmallWood) {
+                    showWordCard('交易：5木材 → 3食物', function() {
+                        tradeWoodForFood(true);
+                    });
+                }
+            }
+        }
+
+        // ============================================
+        // 绑定事件监听器
+        // ============================================
+
+        // 模式选择按钮
+        normalModeBtn.addEventListener('click', startNormalMode);
+        learningModeBtn.addEventListener('click', startLearningMode);
+
+        // 游戏操作按钮（使用包装函数）
+        addWoodBtn.addEventListener('click', handleAddWoodClick);
+        addIceBtn.addEventListener('click', handleAddIceClick);
+        addSurvivorBtn.addEventListener('click', handleAddSurvivorClick);
+        useHerbBtn.addEventListener('click', handleUseHerbsClick);
+        buildCabinBtn.addEventListener('click', handleBuildCabinClick);
+        buildFarmBtn.addEventListener('click', handleBuildFarmClick);
+        tradeWaterWoodBtn.addEventListener('click', handleTradeWaterWoodClick);
+        tradeWoodFoodBtn.addEventListener('click', handleTradeWoodFoodClick);
+
+        // 单词卡片关闭按钮
+        wordCardCloseBtn.addEventListener('click', closeWordCard);
+
+        // 重新开始按钮
+        restartBtn.addEventListener('click', function() {
+            gameOverScreen.style.display = 'none';
+            modeSelectionScreen.style.display = 'flex';
+            modeBadge.classList.add('hidden');
+            gameMode = null;
+            
+            if (gameLoop) {
+                clearInterval(gameLoop);
+                gameLoop = null;
+            }
+            
+            gameState = {
+                fireTime: 60,
+                wood: 10,
+                food: 10,
+                ice: 0,
+                water: 0,
+                herbs: 0,
+                survivors: 1,
+                sanity: 100,
+                loneliness: 85,
+                madness: 0,
+                day: 1,
+                isNight: false,
+                hasCabin: false,
+                hasFarm: false,
+                canAddIce: false,
+                prevFireTimeAboveThreshold: true,
+                dayCycleTimer: 0,
+                woodGatherTimer: 0,
+                survivorWoodTimer: 0,
+                foodConsumeTimer: 0,
+                eventTimer: 0,
+                sanityCheckTimer: 0,
+                lowSanityStealTimer: 0,
+                madnessCheckTimer: 0,
+                isGameOver: false,
+                iceQueue: []
+            };
+            
+            document.body.classList.remove('night');
+            dayIndicator.textContent = `第 ${gameState.day} 天 - 白天`;
+            dayIndicator.classList.remove('night');
+            dayIndicator.classList.add('day');
+            
+            latestEventEl.textContent = '选择游戏模式开始！';
+            eventList.innerHTML = '<div class="event-item">选择游戏模式开始！</div>';
+            gameOverScreen.style.display = 'none';
+            
+            updateDisplay();
+        });
+
+        // 游戏开始前不启动游戏循环，等待用户选择模式
         updateDisplay();
-        startGameLoop();
     </script>
 </body>
 </html>
