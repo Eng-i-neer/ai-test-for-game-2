@@ -980,16 +980,29 @@
         function processIceToWater() {
             // 处理冰块队列
             const newQueue = [];
+            let waterGained = 0;
+            
             for (let i = 0; i < gameState.iceQueue.length; i++) {
                 gameState.iceQueue[i]--;
                 if (gameState.iceQueue[i] <= 0) {
-                    gameState.water++;
-                    addEvent('❄️ 冰块化为了水源！');
+                    // 冰块化为水源
+                    waterGained++;
+                    // 减少显示的冰块数量
+                    if (gameState.ice > 0) {
+                        gameState.ice--;
+                    }
                 } else {
                     newQueue.push(gameState.iceQueue[i]);
                 }
             }
+            
             gameState.iceQueue = newQueue;
+            
+            // 水源增加
+            if (waterGained > 0) {
+                gameState.water += waterGained;
+                addEvent(`❄️ ${waterGained} 个冰块化为了水源！水源 +${waterGained}`);
+            }
         }
 
         function toggleDayNight() {
