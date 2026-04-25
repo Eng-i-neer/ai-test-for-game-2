@@ -1970,11 +1970,11 @@
 
                 // 延迟执行回调，让用户看到结果
                 setTimeout(() => {
-                    closeWordCard();
                     if (pendingActionCallback) {
                         pendingActionCallback();
                         pendingActionCallback = null;
                     }
+                    closeWordCard();
                 }, 800);
             } else {
                 // 答错了
