@@ -545,6 +545,23 @@
             content: '🌙';
         }
 
+        .latest-event {
+            background-color: #f39c12;
+            color: #1a1a2e;
+            border-radius: 8px;
+            padding: 10px 15px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            font-size: 14px;
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
         .dual-progress {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -560,13 +577,17 @@
     <div class="game-container">
         <h1>生存小游戏</h1>
         
+        <div class="latest-event" id="latest-event">
+            游戏开始了！注意保持火堆燃烧和食物充足。
+        </div>
+        
         <div class="game-rules">
             <h4>游戏说明：</h4>
-            <p>• <strong>火堆</strong>：火堆时间低于20秒时可加冰块，冰块3秒后化为水源，水源可补木柴</p>
+            <p>• <strong>火堆</strong>：火堆时间低于20秒时可加5冰块，1冰块3秒后化为水源，水源可换木柴</p>
             <p>• <strong>幸存者</strong>：理智低于80时可能带走资源；人数越少，每人分到的资源越多（理智提高）</p>
-            <p>• <strong>孤独值</strong>：人数越少孤独值越高；超过30可能有人发疯</p>
+            <p>• <strong>孤独值</strong>：按天计算，人数越少孤独值越高；超过30可能有人发疯</p>
             <p>• <strong>疯狂值</strong>：发疯者会被驱离，导致群体理智降低；草药可降低疯狂值</p>
-            <p>• <strong>建筑</strong>：木屋需30木柴+10水源，稻田每天生产食物和草药</p>
+            <p>• <strong>建筑</strong>：木屋需30木柴+10水源，稻田每天生产食物和草药（唯一来源）</p>
         </div>
         
         <div class="day-indicator day" id="day-indicator">
@@ -727,6 +748,8 @@
             isNight: false,
             hasCabin: false,
             hasFarm: false,
+            canAddIce: true,
+            prevFireTimeAboveThreshold: true,
             dayCycleTimer: 0,
             woodGatherTimer: 0,
             survivorWoodTimer: 0,
@@ -734,8 +757,6 @@
             eventTimer: 0,
             sanityCheckTimer: 0,
             lowSanityStealTimer: 0,
-            iceToWaterTimer: 0,
-            lonelinessTimer: 0,
             madnessCheckTimer: 0,
             isGameOver: false,
             iceQueue: []
@@ -771,6 +792,7 @@
         const tradeWaterWoodBtn = document.getElementById('trade-water-wood-btn');
         const tradeWoodFoodBtn = document.getElementById('trade-wood-food-btn');
         const eventList = document.getElementById('event-list');
+        const latestEventEl = document.getElementById('latest-event');
         const gameOverScreen = document.getElementById('game-over-screen');
         const gameOverReason = document.getElementById('game-over-reason');
         const survivalDays = document.getElementById('survival-days');
@@ -815,11 +837,11 @@
             lowSanityStealAmount: 1,
             
             iceAddThreshold: 20,
+            iceAddAmount: 5,
             iceToWaterTime: 3,
             waterToWoodRate: 5,
             waterToWoodAmount: 8,
             
-            lonelinessIncreaseRate: 2,
             lonelinessDecreasePerSurvivor: 15,
             lonelinessThreshold: 30,
             lonelinessMax: 100,
@@ -836,7 +858,7 @@
             maxIceToWater: 10
         };
 
-        // 随机事件列表
+        // 随机事件列表（草药只能从稻田获得）
         const randomEvents = [
             { type: 'good', text: '你发现了一些木材！', effect: { wood: 3 } },
             { type: 'good', text: '你找到了一些食物！', effect: { food: 3 } },
@@ -847,8 +869,7 @@
             { type: 'bad', text: '一阵风吹灭了一些火苗！', effect: { fireTime: -10 } },
             { type: 'good', text: '你遇到了友好的幸存者，他们分享了一些资源！', effect: { wood: 2, food: 2 } },
             { type: 'bad', text: '暴风雨来袭，火堆受到影响！', effect: { fireTime: -15 } },
-            { type: 'good', text: '一名迷路的幸存者加入了你的队伍！', effect: { survivors: 1 } },
-            { type: 'good', text: '你发现了一些草药！', effect: { herbs: 2 } }
+            { type: 'good', text: '一名迷路的幸存者加入了你的队伍！', effect: { survivors: 1 } }
         ];
 
         // 游戏循环
@@ -861,6 +882,9 @@
         function updateGame() {
             if (gameState.isGameOver) return;
 
+            // 记录上一帧火堆时间是否高于阈值
+            const prevFireTimeAboveThreshold = gameState.fireTime > config.iceAddThreshold;
+
             // 更新火堆时间（考虑木屋的影响）
             let fireConsume = 1;
             if (gameState.isNight) {
@@ -872,6 +896,17 @@
             gameState.fireTime -= fireConsume;
             if (gameState.fireTime < 0) gameState.fireTime = 0;
 
+            // 检测火堆时间从高于20秒降到低于20秒的瞬间
+            if (prevFireTimeAboveThreshold && gameState.fireTime <= config.iceAddThreshold && gameState.fireTime > 0) {
+                gameState.canAddIce = true;
+                addEvent(`⚠️ 火堆时间低于20秒，可以加冰块了！`);
+            }
+
+            // 如果火堆时间高于阈值，重置可以加冰块的状态
+            if (gameState.fireTime > config.iceAddThreshold) {
+                gameState.canAddIce = false;
+            }
+
             // 更新各种计时器
             gameState.dayCycleTimer++;
             gameState.woodGatherTimer++;
@@ -880,8 +915,6 @@
             gameState.eventTimer++;
             gameState.sanityCheckTimer++;
             gameState.lowSanityStealTimer++;
-            gameState.iceToWaterTimer++;
-            gameState.lonelinessTimer++;
             gameState.madnessCheckTimer++;
 
             // 处理冰块化为水源
@@ -921,12 +954,6 @@
             if (gameState.lowSanityStealTimer >= config.lowSanityStealInterval) {
                 gameState.lowSanityStealTimer = 0;
                 handleLowSanity();
-            }
-
-            // 更新孤独值
-            if (gameState.lonelinessTimer >= 5) {
-                gameState.lonelinessTimer = 0;
-                updateLoneliness();
             }
 
             // 检查疯狂值
@@ -981,6 +1008,15 @@
                 }
             }
 
+            // 新的一天开始，计算孤独值（按天计算）
+            if (!gameState.isNight) {
+                // 孤独值 = 100 - (幸存者数 * 15)
+                // 1人：85, 2人：70, 3人：55, 4人：40, 5人：25, 6人：10, 7人及以上：0
+                const newLoneliness = config.lonelinessMax - (gameState.survivors * config.lonelinessDecreasePerSurvivor);
+                gameState.loneliness = Math.max(0, Math.min(newLoneliness, config.lonelinessMax));
+                addEvent(`📊 新的一天，孤独值更新为 ${gameState.loneliness}（幸存者数：${gameState.survivors}）`);
+            }
+
             document.body.classList.toggle('night', gameState.isNight);
             
             if (gameState.isNight) {
@@ -993,17 +1029,6 @@
                 dayIndicator.classList.remove('night');
                 dayIndicator.classList.add('day');
                 addEvent('☀️ 太阳升起，新的一天开始了！');
-            }
-        }
-
-        function updateLoneliness() {
-            let targetLoneliness = config.lonelinessMax - (gameState.survivors * config.lonelinessDecreasePerSurvivor);
-            targetLoneliness = Math.max(0, Math.min(targetLoneliness, config.lonelinessMax));
-            
-            if (gameState.loneliness < targetLoneliness) {
-                gameState.loneliness = Math.min(gameState.loneliness + config.lonelinessIncreaseRate, targetLoneliness);
-            } else if (gameState.loneliness > targetLoneliness) {
-                gameState.loneliness = Math.max(gameState.loneliness - config.lonelinessIncreaseRate, targetLoneliness);
             }
         }
 
@@ -1068,11 +1093,17 @@
         }
 
         function addIce() {
-            if (gameState.water >= 1 && gameState.fireTime <= config.iceAddThreshold && gameState.fireTime > 0) {
-                gameState.water--;
-                gameState.ice++;
-                gameState.iceQueue.push(config.iceToWaterTime);
-                addEvent(`❄️ 你在火堆旁放置了冰块，${config.iceToWaterTime}秒后化为水源。`);
+            // 只能在火堆时间低于20秒时加一次冰块
+            if (gameState.fireTime <= config.iceAddThreshold && gameState.fireTime > 0 && gameState.canAddIce) {
+                gameState.canAddIce = false;
+                
+                // 加5个冰块
+                for (let i = 0; i < config.iceAddAmount; i++) {
+                    gameState.ice++;
+                    gameState.iceQueue.push(config.iceToWaterTime);
+                }
+                
+                addEvent(`❄️ 你在火堆旁放置了 ${config.iceAddAmount} 个冰块，每个 ${config.iceToWaterTime} 秒后化为水源。`);
                 updateDisplay();
             }
         }
@@ -1271,12 +1302,14 @@
                 herbs: 0,
                 survivors: 1,
                 sanity: 100,
-                loneliness: 0,
+                loneliness: 85,
                 madness: 0,
                 day: 1,
                 isNight: false,
                 hasCabin: false,
                 hasFarm: false,
+                canAddIce: false,
+                prevFireTimeAboveThreshold: true,
                 dayCycleTimer: 0,
                 woodGatherTimer: 0,
                 survivorWoodTimer: 0,
@@ -1284,8 +1317,6 @@
                 eventTimer: 0,
                 sanityCheckTimer: 0,
                 lowSanityStealTimer: 0,
-                iceToWaterTimer: 0,
-                lonelinessTimer: 0,
                 madnessCheckTimer: 0,
                 isGameOver: false,
                 iceQueue: []
@@ -1296,6 +1327,7 @@
             dayIndicator.classList.remove('night');
             dayIndicator.classList.add('day');
             
+            latestEventEl.textContent = '游戏开始了！注意保持火堆燃烧和食物充足。';
             eventList.innerHTML = '<div class="event-item">游戏开始了！注意保持火堆燃烧和食物充足。</div>';
             gameOverScreen.style.display = 'none';
             
@@ -1304,6 +1336,15 @@
         }
 
         function addEvent(text) {
+            // 更新最新日志显示（游戏最上方）
+            latestEventEl.textContent = text;
+            
+            // 重置动画
+            latestEventEl.style.animation = 'none';
+            void latestEventEl.offsetWidth;
+            latestEventEl.style.animation = 'fadeIn 0.5s ease';
+            
+            // 添加到事件日志列表
             const eventItem = document.createElement('div');
             eventItem.className = 'event-item new';
             eventItem.textContent = text;
@@ -1380,7 +1421,7 @@
             farmStatusEl.style.color = gameState.hasFarm ? '#27ae60' : '#e0e0e0';
             
             addWoodBtn.disabled = gameState.wood <= 0 || gameState.fireTime <= 0;
-            addIceBtn.disabled = gameState.water <= 0 || gameState.fireTime > config.iceAddThreshold || gameState.fireTime <= 0;
+            addIceBtn.disabled = !gameState.canAddIce || gameState.fireTime > config.iceAddThreshold || gameState.fireTime <= 0;
             addSurvivorBtn.disabled = gameState.wood < config.survivorCost;
             useHerbBtn.disabled = gameState.herbs <= 0 || gameState.madness <= 0;
             
