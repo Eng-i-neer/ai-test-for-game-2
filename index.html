@@ -887,12 +887,27 @@
 
         function handleLowSanity() {
             // 只有理智低于阈值时才检查
-            if (gameState.sanity < config.lowSanityThreshold && gameState.wood > 0) {
-                if (Math.random() < config.lowSanityStealChance) {
-                    // 随机偷取木材
+            if (gameState.sanity < config.lowSanityThreshold && gameState.survivors > 0) {
+                // 理智极低时，幸存者可能会逃走
+                if (gameState.sanity <= 0 || (gameState.food <= 0 && gameState.sanity < 20)) {
+                    // 没有食物且理智极低时，幸存者可能会造反逃走
+                    if (Math.random() < 0.2) { // 20% 概率
+                        if (gameState.survivors > 0) {
+                            gameState.survivors--;
+                            if (gameState.food <= 0) {
+                                addEvent(`一名幸存者因为没有食物，在愤怒中逃走了！还剩 ${gameState.survivors} 个幸存者。`);
+                            } else {
+                                addEvent(`一名幸存者因为极度恐慌，悄悄逃走了！还剩 ${gameState.survivors} 个幸存者。`);
+                            }
+                        }
+                    }
+                }
+                
+                // 低理智时可能偷木材
+                if (gameState.wood > 0 && Math.random() < config.lowSanityStealChance) {
                     const stolen = Math.min(config.lowSanityStealAmount, gameState.wood);
                     gameState.wood -= stolen;
-                    addEvent(`幸存者因为恐慌，偷走了 ${stolen} 个木材逃跑了！`);
+                    addEvent(`幸存者因为恐慌，偷走了 ${stolen} 个木材！`);
                 }
             }
         }
@@ -959,8 +974,8 @@
             
             if (gameState.fireTime <= 0) {
                 reason = '火堆熄灭了，你在寒冷中无法生存...';
-            } else if (gameState.food <= 0) {
-                reason = '你没有食物了，饥饿夺走了你的生命...';
+            } else if (gameState.survivors <= 0) {
+                reason = '所有幸存者都离开了，你孤独地倒在了荒野中...';
             }
             
             if (reason) {
