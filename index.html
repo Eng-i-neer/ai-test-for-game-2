@@ -32,7 +32,7 @@
             padding: 30px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
             width: 100%;
-            max-width: 500px;
+            max-width: 600px;
             border: 1px solid #4a6fa5;
             transition: background-color 1s ease, border-color 1s ease;
         }
@@ -44,22 +44,48 @@
 
         h1 {
             text-align: center;
-            margin-bottom: 25px;
+            margin-bottom: 15px;
             color: #e0e0e0;
             font-size: 28px;
         }
 
+        .game-rules {
+            background-color: #2c3e50;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #4a6fa5;
+            font-size: 12px;
+            color: #b0c4de;
+        }
+
+        body.night .game-rules {
+            background-color: #16213e;
+            border-color: #2a2a3e;
+        }
+
+        .game-rules h4 {
+            color: #f39c12;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .game-rules p {
+            margin-bottom: 5px;
+            line-height: 1.5;
+        }
+
         .status-panel {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 15px;
-            margin-bottom: 25px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
         }
 
         .status-item {
             background-color: #4a6fa5;
             border-radius: 10px;
-            padding: 15px;
+            padding: 12px;
             text-align: center;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
             border: 1px solid #5a7fb5;
@@ -72,13 +98,13 @@
         }
 
         .status-label {
-            font-size: 14px;
+            font-size: 12px;
             color: #c0c0c0;
             margin-bottom: 5px;
         }
 
         .status-value {
-            font-size: 24px;
+            font-size: 20px;
             font-weight: bold;
             color: #f0f0f0;
         }
@@ -88,7 +114,7 @@
             border-radius: 10px;
             padding: 20px;
             text-align: center;
-            margin-bottom: 25px;
+            margin-bottom: 15px;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
             border: 1px solid #5a7fb5;
             transition: background-color 1s ease, border-color 1s ease;
@@ -127,18 +153,224 @@
             text-shadow: 0 0 10px rgba(255, 107, 53, 0.5);
         }
 
+        .fire-warning {
+            color: #f39c12;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .fire-warning.low {
+            color: #e74c3c;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .progress-container {
+            background-color: #4a6fa5;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #5a7fb5;
+            transition: background-color 1s ease, border-color 1s ease;
+        }
+
+        body.night .progress-container {
+            background-color: #2a2a3e;
+            border-color: #3a3a4e;
+        }
+
+        .progress-label {
+            font-size: 13px;
+            color: #c0c0c0;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar-container {
+            height: 18px;
+            background-color: #1a1a2e;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #3a3a4e;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #e74c3c, #f39c12, #27ae60);
+            transition: width 0.5s ease;
+        }
+
+        .progress-value {
+            text-align: center;
+            margin-top: 5px;
+            font-size: 13px;
+            color: #e0e0e0;
+        }
+
+        .building-section {
+            background-color: #4a6fa5;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #5a7fb5;
+            transition: background-color 1s ease, border-color 1s ease;
+        }
+
+        body.night .building-section {
+            background-color: #2a2a3e;
+            border-color: #3a3a4e;
+        }
+
+        .building-section h3 {
+            color: #e0e0e0;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .building-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .building-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .building-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .building-name {
+            font-weight: bold;
+            color: #e0e0e0;
+            font-size: 14px;
+        }
+
+        .building-desc {
+            font-size: 11px;
+            color: #a0a0a0;
+            margin-top: 2px;
+        }
+
+        .building-cost {
+            font-size: 11px;
+            color: #f39c12;
+            margin-top: 2px;
+        }
+
+        .build-btn {
+            background-color: #27ae60;
+            color: white;
+            padding: 8px 12px;
+            font-size: 13px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .build-btn:hover:not(:disabled) {
+            background-color: #219a52;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.4);
+        }
+
+        .build-btn:disabled {
+            background-color: #555555;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .built-status {
+            color: #27ae60;
+            font-weight: bold;
+            padding: 8px 12px;
+            font-size: 13px;
+        }
+
+        .trade-section {
+            background-color: #4a6fa5;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #5a7fb5;
+            transition: background-color 1s ease, border-color 1s ease;
+        }
+
+        body.night .trade-section {
+            background-color: #2a2a3e;
+            border-color: #3a3a4e;
+        }
+
+        .trade-section h3 {
+            color: #e0e0e0;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .trade-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .trade-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .trade-rate {
+            color: #e0e0e0;
+            font-size: 13px;
+        }
+
+        .trade-btn {
+            background-color: #3498db;
+            color: white;
+            padding: 8px 12px;
+            font-size: 13px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .trade-btn:hover:not(:disabled) {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .trade-btn:disabled {
+            background-color: #555555;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
         .game-controls {
             display: grid;
-            grid-template-columns: 1fr;
-            gap: 15px;
-            margin-bottom: 25px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
         }
 
         button {
-            padding: 15px 20px;
+            padding: 12px 15px;
             border: none;
             border-radius: 10px;
-            font-size: 16px;
+            font-size: 14px;
             font-weight: bold;
             cursor: pointer;
             transition: all 0.3s ease;
@@ -160,6 +392,17 @@
             box-shadow: 0 5px 15px rgba(230, 126, 34, 0.4);
         }
 
+        .add-ice-btn {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .add-ice-btn:hover:not(:disabled) {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
         .add-survivor-btn {
             background-color: #9b59b6;
             color: white;
@@ -171,11 +414,22 @@
             box-shadow: 0 5px 15px rgba(155, 89, 182, 0.4);
         }
 
+        .use-herb-btn {
+            background-color: #27ae60;
+            color: white;
+        }
+
+        .use-herb-btn:hover:not(:disabled) {
+            background-color: #219a52;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.4);
+        }
+
         .event-log {
             background-color: #4a6fa5;
             border-radius: 10px;
             padding: 15px;
-            max-height: 150px;
+            max-height: 180px;
             overflow-y: auto;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
             border: 1px solid #5a7fb5;
@@ -190,13 +444,13 @@
         .event-log h3 {
             margin-bottom: 10px;
             color: #e0e0e0;
-            font-size: 16px;
+            font-size: 14px;
         }
 
         .event-item {
             padding: 5px 0;
             border-bottom: 1px solid #5a7fb5;
-            font-size: 14px;
+            font-size: 12px;
             color: #c0c0c0;
             transition: border-color 1s ease;
         }
@@ -207,6 +461,11 @@
 
         .event-item:last-child {
             border-bottom: none;
+        }
+
+        .event-item.new {
+            color: #f39c12;
+            font-weight: bold;
         }
 
         .game-over-screen {
@@ -238,7 +497,7 @@
         }
 
         .game-over-content p {
-            font-size: 18px;
+            font-size: 16px;
             margin-bottom: 10px;
             color: #e0e0e0;
         }
@@ -248,7 +507,7 @@
             color: white;
             padding: 15px 30px;
             margin-top: 20px;
-            font-size: 18px;
+            font-size: 16px;
         }
 
         .restart-btn:hover {
@@ -259,8 +518,8 @@
 
         .day-indicator {
             text-align: center;
-            margin-bottom: 15px;
-            font-size: 18px;
+            margin-bottom: 12px;
+            font-size: 16px;
             font-weight: bold;
         }
 
@@ -286,235 +545,29 @@
             content: '🌙';
         }
 
-        .sanity-container {
-            background-color: #4a6fa5;
-            border-radius: 10px;
-            padding: 15px;
-            margin-bottom: 25px;
-            border: 1px solid #5a7fb5;
-            transition: background-color 1s ease, border-color 1s ease;
-        }
-
-        body.night .sanity-container {
-            background-color: #2a2a3e;
-            border-color: #3a3a4e;
-        }
-
-        .sanity-label {
-            font-size: 14px;
-            color: #c0c0c0;
-            margin-bottom: 10px;
-        }
-
-        .sanity-bar-container {
-            height: 20px;
-            background-color: #1a1a2e;
-            border-radius: 10px;
-            overflow: hidden;
-            border: 1px solid #3a3a4e;
-        }
-
-        .sanity-bar {
-            height: 100%;
-            background: linear-gradient(90deg, #e74c3c, #f39c12, #27ae60);
-            transition: width 0.5s ease;
-        }
-
-        .sanity-value {
-            text-align: center;
-            margin-top: 5px;
-            font-size: 14px;
-            color: #e0e0e0;
-        }
-
-        .sanity-status {
-            font-weight: bold;
-            margin-left: 5px;
-        }
-
-        .sanity-status.calm {
-            color: #27ae60;
-        }
-
-        .sanity-status.anxious {
-            color: #f39c12;
-        }
-
-        .sanity-status.panicked {
-            color: #e74c3c;
-        }
-
-        .building-section {
-            background-color: #4a6fa5;
-            border-radius: 10px;
-            padding: 15px;
-            margin-bottom: 25px;
-            border: 1px solid #5a7fb5;
-            transition: background-color 1s ease, border-color 1s ease;
-        }
-
-        body.night .building-section {
-            background-color: #2a2a3e;
-            border-color: #3a3a4e;
-        }
-
-        .building-section h3 {
-            color: #e0e0e0;
-            margin-bottom: 15px;
-            font-size: 16px;
-        }
-
-        .building-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px;
-            background-color: rgba(0, 0, 0, 0.2);
-            border-radius: 8px;
-            margin-bottom: 10px;
-        }
-
-        .building-item:last-child {
-            margin-bottom: 0;
-        }
-
-        .building-info {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .building-name {
-            font-weight: bold;
-            color: #e0e0e0;
-        }
-
-        .building-desc {
-            font-size: 12px;
-            color: #a0a0a0;
-            margin-top: 3px;
-        }
-
-        .building-cost {
-            font-size: 12px;
-            color: #f39c12;
-            margin-top: 2px;
-        }
-
-        .build-btn {
-            background-color: #27ae60;
-            color: white;
-            padding: 10px 15px;
-            font-size: 14px;
-        }
-
-        .build-btn:hover:not(:disabled) {
-            background-color: #219a52;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.4);
-        }
-
-        .build-btn:disabled {
-            background-color: #555555;
-        }
-
-        .built-status {
-            color: #27ae60;
-            font-weight: bold;
-            padding: 10px 15px;
-        }
-
-        .trade-section {
-            background-color: #4a6fa5;
-            border-radius: 10px;
-            padding: 15px;
-            margin-bottom: 25px;
-            border: 1px solid #5a7fb5;
-            transition: background-color 1s ease, border-color 1s ease;
-        }
-
-        body.night .trade-section {
-            background-color: #2a2a3e;
-            border-color: #3a3a4e;
-        }
-
-        .trade-section h3 {
-            color: #e0e0e0;
-            margin-bottom: 15px;
-            font-size: 16px;
-        }
-
-        .trade-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px;
-            background-color: rgba(0, 0, 0, 0.2);
-            border-radius: 8px;
-            margin-bottom: 10px;
-        }
-
-        .trade-item:last-child {
-            margin-bottom: 0;
-        }
-
-        .trade-info {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .trade-rate {
-            color: #e0e0e0;
-            font-size: 14px;
-        }
-
-        .trade-btn {
-            background-color: #3498db;
-            color: white;
-            padding: 10px 15px;
-            font-size: 14px;
-        }
-
-        .trade-btn:hover:not(:disabled) {
-            background-color: #2980b9;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
-        }
-
-        .trade-btn:disabled {
-            background-color: #555555;
-        }
-
-        .game-controls {
+        .dual-progress {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin-bottom: 25px;
-        }
-
-        .game-controls button {
-            padding: 12px 15px;
-        }
-
-        .status-panel {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
             gap: 10px;
-            margin-bottom: 25px;
         }
 
-        .status-item {
-            padding: 12px;
-        }
-
-        .status-value {
-            font-size: 20px;
+        .dual-progress .progress-container {
+            margin-bottom: 0;
         }
     </style>
 </head>
 <body>
     <div class="game-container">
         <h1>生存小游戏</h1>
+        
+        <div class="game-rules">
+            <h4>游戏说明：</h4>
+            <p>• <strong>火堆</strong>：火堆时间低于20秒时可加冰块，冰块3秒后化为水源，水源可补木柴</p>
+            <p>• <strong>幸存者</strong>：理智低于80时可能带走资源；人数越少，每人分到的资源越多（理智提高）</p>
+            <p>• <strong>孤独值</strong>：人数越少孤独值越高；超过30可能有人发疯</p>
+            <p>• <strong>疯狂值</strong>：发疯者会被驱离，导致群体理智降低；草药可降低疯狂值</p>
+            <p>• <strong>建筑</strong>：木屋需30木柴+10水源，稻田每天生产食物和草药</p>
+        </div>
         
         <div class="day-indicator day" id="day-indicator">
             第 <span id="day-count">1</span> 天 - 白天
@@ -524,35 +577,77 @@
             <div class="fire-icon">🔥</div>
             <div class="status-label">火堆剩余时间</div>
             <div class="fire-time" id="fire-time">60</div>
+            <div class="fire-warning" id="fire-warning"></div>
         </div>
         
         <div class="status-panel">
             <div class="status-item">
-                <div class="status-label">木材</div>
+                <div class="status-label">🪵 木材</div>
                 <div class="status-value" id="wood-count">10</div>
             </div>
             <div class="status-item">
-                <div class="status-label">食物</div>
+                <div class="status-label">🍖 食物</div>
                 <div class="status-value" id="food-count">10</div>
             </div>
             <div class="status-item">
-                <div class="status-label">幸存者</div>
-                <div class="status-value" id="survivor-count">1</div>
+                <div class="status-label">❄️ 冰块</div>
+                <div class="status-value" id="ice-count">0</div>
             </div>
             <div class="status-item">
-                <div class="status-label">木屋</div>
-                <div class="status-value" id="cabin-status">未建造</div>
+                <div class="status-label">💧 水源</div>
+                <div class="status-value" id="water-count">0</div>
             </div>
         </div>
         
-        <div class="sanity-container">
-            <div class="sanity-label">幸存者理智值</div>
-            <div class="sanity-bar-container">
-                <div class="sanity-bar" id="sanity-bar" style="width: 100%;"></div>
+        <div class="status-panel">
+            <div class="status-item">
+                <div class="status-label">👥 幸存者</div>
+                <div class="status-value" id="survivor-count">1</div>
             </div>
-            <div class="sanity-value">
-                <span id="sanity-count">100</span>%
-                <span class="sanity-status calm" id="sanity-status">平静</span>
+            <div class="status-item">
+                <div class="status-label">🏠 木屋</div>
+                <div class="status-value" id="cabin-status">未建造</div>
+            </div>
+            <div class="status-item">
+                <div class="status-label">🌾 稻田</div>
+                <div class="status-value" id="farm-status">未建造</div>
+            </div>
+            <div class="status-item">
+                <div class="status-label">🌿 草药</div>
+                <div class="status-value" id="herb-count">0</div>
+            </div>
+        </div>
+        
+        <div class="dual-progress">
+            <div class="progress-container">
+                <div class="progress-label">理智值</div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="sanity-bar" style="width: 100%;"></div>
+                </div>
+                <div class="progress-value">
+                    <span id="sanity-count">100</span>%
+                    <span id="sanity-status" style="color: #27ae60;">平静</span>
+                </div>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-label">孤独值</div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="loneliness-bar" style="width: 0%; background: linear-gradient(90deg, #27ae60, #f39c12, #e74c3c);"></div>
+                </div>
+                <div class="progress-value">
+                    <span id="loneliness-count">0</span>/100
+                </div>
+            </div>
+        </div>
+        
+        <div class="progress-container" style="margin-top: 15px;">
+            <div class="progress-label">疯狂值</div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="madness-bar" style="width: 0%; background: linear-gradient(90deg, #3498db, #9b59b6, #e74c3c);"></div>
+            </div>
+            <div class="progress-value">
+                <span id="madness-count">0</span>/100
             </div>
         </div>
         
@@ -561,38 +656,47 @@
             <div class="building-item">
                 <div class="building-info">
                     <span class="building-name">🏠 木屋</span>
-                    <span class="building-desc">火焰消耗减半，提高安全感，每天+3食物</span>
-                    <span class="building-cost">需要：50 木材</span>
+                    <span class="building-desc">火焰消耗减半、理智下降减半、安全感提升</span>
+                    <span class="building-cost">需要：30 木材 + 10 水源</span>
                 </div>
                 <button class="build-btn" id="build-cabin-btn">建造</button>
+            </div>
+            <div class="building-item">
+                <div class="building-info">
+                    <span class="building-name">🌾 稻田</span>
+                    <span class="building-desc">每天生产 2 食物 + 1 草药</span>
+                    <span class="building-cost">需要：20 木材 + 5 水源</span>
+                </div>
+                <button class="build-btn" id="build-farm-btn">建造</button>
             </div>
         </div>
         
         <div class="trade-section">
             <h3>交易市场</h3>
             <div class="trade-item">
-                <div class="trade-info">
-                    <span class="trade-rate">🪵 5 木材 → 🍖 3 食物</span>
-                </div>
-                <button class="trade-btn" id="trade-wood-food-btn">交易</button>
+                <span class="trade-rate">💧 5 水源 → 🪵 8 木材</span>
+                <button class="trade-btn" id="trade-water-wood-btn">交易</button>
             </div>
             <div class="trade-item">
-                <div class="trade-info">
-                    <span class="trade-rate">🪵 10 木材 → 🍖 7 食物</span>
-                </div>
-                <button class="trade-btn" id="trade-wood-food-big-btn">大额交易</button>
+                <span class="trade-rate">🪵 5 木材 → 🍖 3 食物</span>
+                <button class="trade-btn" id="trade-wood-food-btn">交易</button>
             </div>
         </div>
         
         <div class="game-controls">
-            <button class="add-wood-btn" id="add-wood-btn">添柴 (消耗1木材)</button>
-            <button class="add-survivor-btn" id="add-survivor-btn">招募幸存者 (消耗10木材)</button>
+            <button class="add-wood-btn" id="add-wood-btn">添柴 (1木材)</button>
+            <button class="add-ice-btn" id="add-ice-btn">加冰块 (1水源)</button>
+            <button class="add-survivor-btn" id="add-survivor-btn">招募 (10木材)</button>
+        </div>
+        
+        <div class="game-controls">
+            <button class="use-herb-btn" id="use-herb-btn">使用草药 (降疯狂)</button>
         </div>
         
         <div class="event-log">
             <h3>事件日志</h3>
             <div id="event-list">
-                <div class="event-item">游戏开始了！</div>
+                <div class="event-item">游戏开始了！注意保持火堆燃烧和食物充足。</div>
             </div>
         </div>
     </div>
@@ -612,11 +716,17 @@
             fireTime: 60,
             wood: 10,
             food: 10,
+            ice: 0,
+            water: 0,
+            herbs: 0,
             survivors: 1,
             sanity: 100,
+            loneliness: 0,
+            madness: 0,
             day: 1,
             isNight: false,
             hasCabin: false,
+            hasFarm: false,
             dayCycleTimer: 0,
             woodGatherTimer: 0,
             survivorWoodTimer: 0,
@@ -624,26 +734,42 @@
             eventTimer: 0,
             sanityCheckTimer: 0,
             lowSanityStealTimer: 0,
-            isGameOver: false
+            iceToWaterTimer: 0,
+            lonelinessTimer: 0,
+            madnessCheckTimer: 0,
+            isGameOver: false,
+            iceQueue: []
         };
 
         // DOM 元素
         const fireTimeEl = document.getElementById('fire-time');
         const fireIconEl = document.querySelector('.fire-icon');
+        const fireWarningEl = document.getElementById('fire-warning');
         const woodCountEl = document.getElementById('wood-count');
         const foodCountEl = document.getElementById('food-count');
+        const iceCountEl = document.getElementById('ice-count');
+        const waterCountEl = document.getElementById('water-count');
+        const herbCountEl = document.getElementById('herb-count');
         const survivorCountEl = document.getElementById('survivor-count');
         const sanityBarEl = document.getElementById('sanity-bar');
         const sanityCountEl = document.getElementById('sanity-count');
         const sanityStatusEl = document.getElementById('sanity-status');
+        const lonelinessBarEl = document.getElementById('loneliness-bar');
+        const lonelinessCountEl = document.getElementById('loneliness-count');
+        const madnessBarEl = document.getElementById('madness-bar');
+        const madnessCountEl = document.getElementById('madness-count');
         const cabinStatusEl = document.getElementById('cabin-status');
+        const farmStatusEl = document.getElementById('farm-status');
         const dayCountEl = document.getElementById('day-count');
         const dayIndicator = document.getElementById('day-indicator');
         const addWoodBtn = document.getElementById('add-wood-btn');
+        const addIceBtn = document.getElementById('add-ice-btn');
         const addSurvivorBtn = document.getElementById('add-survivor-btn');
+        const useHerbBtn = document.getElementById('use-herb-btn');
         const buildCabinBtn = document.getElementById('build-cabin-btn');
+        const buildFarmBtn = document.getElementById('build-farm-btn');
+        const tradeWaterWoodBtn = document.getElementById('trade-water-wood-btn');
         const tradeWoodFoodBtn = document.getElementById('trade-wood-food-btn');
-        const tradeWoodFoodBigBtn = document.getElementById('trade-wood-food-big-btn');
         const eventList = document.getElementById('event-list');
         const gameOverScreen = document.getElementById('game-over-screen');
         const gameOverReason = document.getElementById('game-over-reason');
@@ -655,43 +781,66 @@
 
         // 游戏配置
         const config = {
-            dayCycleSeconds: 30, // 白天/夜晚各30秒
-            woodGatherInterval: 5, // 每5秒获得木材
+            dayCycleSeconds: 30,
+            woodGatherInterval: 5,
             woodGatherAmount: 1,
-            survivorWoodInterval: 10, // 每个幸存者每10秒获得木材
+            survivorWoodInterval: 10,
             survivorWoodAmount: 1,
-            survivorCost: 10, // 招募幸存者需要的木材数量
-            foodConsumeInterval: 8, // 每8秒消耗食物
+            survivorCost: 10,
+            foodConsumeInterval: 8,
             foodConsumeAmount: 1,
-            nightFireConsumeMultiplier: 2, // 夜晚火堆消耗倍数
-            addWoodTime: 15, // 添柴增加的时间
-            eventInterval: 10, // 随机事件触发间隔
-            eventChance: 0.3, // 30% 概率触发事件
+            nightFireConsumeMultiplier: 2,
+            addWoodTime: 15,
+            eventInterval: 10,
+            eventChance: 0.3,
             
-            cabinCost: 50, // 木屋需要的木材数量
-            cabinFireConsumeMultiplier: 0.5, // 木屋火焰消耗倍数（减半）
-            cabinDailyFood: 3, // 木屋每天提供的食物
+            cabinCostWood: 30,
+            cabinCostWater: 10,
+            cabinFireConsumeMultiplier: 0.5,
+            cabinSanityProtection: 0.5,
+            cabinDailyFood: 3,
             
-            sanityCheckInterval: 5, // 每5秒检查一次理智值
-            lowFireTimeThreshold: 20, // 火堆时间低于此值时理智下降
-            sanityDecreaseRate: 5, // 每次检查理智下降多少
-            cabinSanityProtection: 0.5, // 木屋保护理智的比例（下降减半）
+            farmCostWood: 20,
+            farmCostWater: 5,
+            farmDailyFood: 2,
+            farmDailyHerbs: 1,
             
-            lowSanityThreshold: 30, // 低理智阈值
-            lowSanityStealInterval: 10, // 低理智时每多少秒检查偷木材
-            lowSanityStealChance: 0.1, // 10% 概率偷木材
-            lowSanityStealAmount: 1, // 每次偷多少木材
+            sanityCheckInterval: 5,
+            lowFireTimeThreshold: 20,
+            sanityDecreaseRate: 5,
             
-            tradeSmallWood: 5, // 小额交易需要的木材
-            tradeSmallFood: 3, // 小额交易获得的食物
-            tradeBigWood: 10, // 大额交易需要的木材
-            tradeBigFood: 7 // 大额交易获得的食物
+            lowSanityThreshold: 80,
+            lowSanityStealInterval: 10,
+            lowSanityStealChance: 0.15,
+            lowSanityStealAmount: 1,
+            
+            iceAddThreshold: 20,
+            iceToWaterTime: 3,
+            waterToWoodRate: 5,
+            waterToWoodAmount: 8,
+            
+            lonelinessIncreaseRate: 2,
+            lonelinessDecreasePerSurvivor: 15,
+            lonelinessThreshold: 30,
+            lonelinessMax: 100,
+            
+            madnessIncreaseRate: 5,
+            madnessDecreasePerHerb: 20,
+            madnessThreshold: 50,
+            madnessMax: 100,
+            madnessSanityHit: 15,
+            
+            tradeSmallWood: 5,
+            tradeSmallFood: 3,
+            
+            maxIceToWater: 10
         };
 
         // 随机事件列表
         const randomEvents = [
             { type: 'good', text: '你发现了一些木材！', effect: { wood: 3 } },
             { type: 'good', text: '你找到了一些食物！', effect: { food: 3 } },
+            { type: 'good', text: '你发现了一个水源！', effect: { water: 5 } },
             { type: 'good', text: '天空放晴了，火堆燃烧得更旺了！', effect: { fireTime: 10 } },
             { type: 'bad', text: '一只野兽偷走了一些木材！', effect: { wood: -2 } },
             { type: 'bad', text: '你的食物被淋湿了一部分！', effect: { food: -2 } },
@@ -699,7 +848,7 @@
             { type: 'good', text: '你遇到了友好的幸存者，他们分享了一些资源！', effect: { wood: 2, food: 2 } },
             { type: 'bad', text: '暴风雨来袭，火堆受到影响！', effect: { fireTime: -15 } },
             { type: 'good', text: '一名迷路的幸存者加入了你的队伍！', effect: { survivors: 1 } },
-            { type: 'bad', text: '一名幸存者因为恐惧离开了你的队伍...', effect: { survivors: -1 } }
+            { type: 'good', text: '你发现了一些草药！', effect: { herbs: 2 } }
         ];
 
         // 游戏循环
@@ -715,7 +864,7 @@
             // 更新火堆时间（考虑木屋的影响）
             let fireConsume = 1;
             if (gameState.isNight) {
-                fireConsume = config.nightFireConsumeMultiplier;
+                fireConsume *= config.nightFireConsumeMultiplier;
             }
             if (gameState.hasCabin) {
                 fireConsume *= config.cabinFireConsumeMultiplier;
@@ -731,6 +880,12 @@
             gameState.eventTimer++;
             gameState.sanityCheckTimer++;
             gameState.lowSanityStealTimer++;
+            gameState.iceToWaterTimer++;
+            gameState.lonelinessTimer++;
+            gameState.madnessCheckTimer++;
+
+            // 处理冰块化为水源
+            processIceToWater();
 
             // 检查白天/夜晚循环
             if (gameState.dayCycleTimer >= config.dayCycleSeconds) {
@@ -768,6 +923,18 @@
                 handleLowSanity();
             }
 
+            // 更新孤独值
+            if (gameState.lonelinessTimer >= 5) {
+                gameState.lonelinessTimer = 0;
+                updateLoneliness();
+            }
+
+            // 检查疯狂值
+            if (gameState.madnessCheckTimer >= 5) {
+                gameState.madnessCheckTimer = 0;
+                checkMadness();
+            }
+
             // 随机事件
             if (gameState.eventTimer >= config.eventInterval) {
                 gameState.eventTimer = 0;
@@ -783,15 +950,34 @@
             updateDisplay();
         }
 
+        function processIceToWater() {
+            // 处理冰块队列
+            const newQueue = [];
+            for (let i = 0; i < gameState.iceQueue.length; i++) {
+                gameState.iceQueue[i]--;
+                if (gameState.iceQueue[i] <= 0) {
+                    gameState.water++;
+                    addEvent('❄️ 冰块化为了水源！');
+                } else {
+                    newQueue.push(gameState.iceQueue[i]);
+                }
+            }
+            gameState.iceQueue = newQueue;
+        }
+
         function toggleDayNight() {
             gameState.isNight = !gameState.isNight;
             
             if (!gameState.isNight) {
                 gameState.day++;
-                // 新的一天开始，木屋提供食物
                 if (gameState.hasCabin) {
                     gameState.food += config.cabinDailyFood;
-                    addEvent(`木屋为你提供了 ${config.cabinDailyFood} 个食物！`);
+                    addEvent(`🏠 木屋为你提供了 ${config.cabinDailyFood} 个食物！`);
+                }
+                if (gameState.hasFarm) {
+                    gameState.food += config.farmDailyFood;
+                    gameState.herbs += config.farmDailyHerbs;
+                    addEvent(`🌾 稻田生产了 ${config.farmDailyFood} 食物和 ${config.farmDailyHerbs} 草药！`);
                 }
             }
 
@@ -801,12 +987,41 @@
                 dayIndicator.textContent = `第 ${gameState.day} 天 - 夜晚`;
                 dayIndicator.classList.remove('day');
                 dayIndicator.classList.add('night');
-                addEvent('夜幕降临，火堆消耗加快！');
+                addEvent('🌙 夜幕降临，火堆消耗加快！');
             } else {
                 dayIndicator.textContent = `第 ${gameState.day} 天 - 白天`;
                 dayIndicator.classList.remove('night');
                 dayIndicator.classList.add('day');
-                addEvent('太阳升起，新的一天开始了！');
+                addEvent('☀️ 太阳升起，新的一天开始了！');
+            }
+        }
+
+        function updateLoneliness() {
+            let targetLoneliness = config.lonelinessMax - (gameState.survivors * config.lonelinessDecreasePerSurvivor);
+            targetLoneliness = Math.max(0, Math.min(targetLoneliness, config.lonelinessMax));
+            
+            if (gameState.loneliness < targetLoneliness) {
+                gameState.loneliness = Math.min(gameState.loneliness + config.lonelinessIncreaseRate, targetLoneliness);
+            } else if (gameState.loneliness > targetLoneliness) {
+                gameState.loneliness = Math.max(gameState.loneliness - config.lonelinessIncreaseRate, targetLoneliness);
+            }
+        }
+
+        function checkMadness() {
+            if (gameState.loneliness >= config.lonelinessThreshold) {
+                gameState.madness += config.madnessIncreaseRate;
+                gameState.madness = Math.min(gameState.madness, config.madnessMax);
+            }
+            
+            if (gameState.madness >= config.madnessThreshold && gameState.survivors > 1) {
+                if (Math.random() < 0.1) {
+                    addEvent(`⚠️ 一名幸存者因为疯狂被驱离了群体！群体理智下降 ${config.madnessSanityHit} 点。`);
+                    gameState.survivors--;
+                    gameState.sanity -= config.madnessSanityHit;
+                    gameState.sanity = Math.max(0, gameState.sanity);
+                    gameState.madness -= 10;
+                    gameState.madness = Math.max(0, gameState.madness);
+                }
             }
         }
 
@@ -846,9 +1061,50 @@
             if (gameState.wood >= 1 && gameState.fireTime > 0) {
                 gameState.wood--;
                 gameState.fireTime += config.addWoodTime;
-                addEvent(`你添了一些柴，火堆时间增加了 ${config.addWoodTime} 秒。`);
+                addEvent(`🔥 你添了一些柴，火堆时间增加了 ${config.addWoodTime} 秒。`);
                 updateDisplay();
                 triggerFireBounce();
+            }
+        }
+
+        function addIce() {
+            if (gameState.water >= 1 && gameState.fireTime <= config.iceAddThreshold && gameState.fireTime > 0) {
+                gameState.water--;
+                gameState.ice++;
+                gameState.iceQueue.push(config.iceToWaterTime);
+                addEvent(`❄️ 你在火堆旁放置了冰块，${config.iceToWaterTime}秒后化为水源。`);
+                updateDisplay();
+            }
+        }
+
+        function useHerbs() {
+            if (gameState.herbs >= 1 && gameState.madness > 0) {
+                gameState.herbs--;
+                gameState.madness -= config.madnessDecreasePerHerb;
+                gameState.madness = Math.max(0, gameState.madness);
+                addEvent(`🌿 你使用了草药，疯狂值降低 ${config.madnessDecreasePerHerb} 点。`);
+                updateDisplay();
+            }
+        }
+
+        function tradeWaterForWood() {
+            if (gameState.water >= config.waterToWoodRate) {
+                gameState.water -= config.waterToWoodRate;
+                gameState.wood += config.waterToWoodAmount;
+                addEvent(`💧 你用 ${config.waterToWoodRate} 水源换来了 ${config.waterToWoodAmount} 木材。`);
+                updateDisplay();
+            }
+        }
+
+        function tradeWoodForFood(smallTrade = true) {
+            const woodNeeded = smallTrade ? config.tradeSmallWood : config.tradeSmallWood * 2;
+            const foodGained = smallTrade ? config.tradeSmallFood : config.tradeSmallFood * 2 + 1;
+
+            if (gameState.wood >= woodNeeded) {
+                gameState.wood -= woodNeeded;
+                gameState.food += foodGained;
+                addEvent(`🪵 你用 ${woodNeeded} 个木材换来了 ${foodGained} 个食物！`);
+                updateDisplay();
             }
         }
 
@@ -856,80 +1112,86 @@
             let sanityChanged = false;
             let sanityDelta = 0;
 
-            // 火堆时间低于阈值时，理智下降
             if (gameState.fireTime < config.lowFireTimeThreshold && gameState.fireTime > 0) {
                 let decrease = config.sanityDecreaseRate;
-                // 木屋保护：理智下降减半
                 if (gameState.hasCabin) {
                     decrease *= config.cabinSanityProtection;
                 }
                 sanityDelta -= decrease;
                 sanityChanged = true;
             } else if (gameState.fireTime >= config.lowFireTimeThreshold && gameState.sanity < 100) {
-                // 火堆时间充足时，理智恢复
                 sanityDelta += 3;
                 sanityChanged = true;
             }
 
-            // 食物为0时，理智额外下降
             if (gameState.food <= 0 && gameState.sanity > 0) {
-                sanityDelta -= 8;
+                sanityDelta -= 10;
                 sanityChanged = true;
             }
 
             if (sanityChanged) {
                 gameState.sanity += sanityDelta;
-                // 限制理智值在0-100之间
                 if (gameState.sanity > 100) gameState.sanity = 100;
                 if (gameState.sanity < 0) gameState.sanity = 0;
             }
         }
 
         function handleLowSanity() {
-            // 只有理智低于阈值时才检查
             if (gameState.sanity < config.lowSanityThreshold && gameState.survivors > 0) {
-                // 理智极低时，幸存者可能会逃走
-                if (gameState.sanity <= 0 || (gameState.food <= 0 && gameState.sanity < 20)) {
-                    // 没有食物且理智极低时，幸存者可能会造反逃走
-                    if (Math.random() < 0.2) { // 20% 概率
+                if (gameState.sanity <= 30 || (gameState.food <= 0 && gameState.sanity < 50)) {
+                    if (Math.random() < 0.15) {
                         if (gameState.survivors > 0) {
-                            gameState.survivors--;
-                            if (gameState.food <= 0) {
-                                addEvent(`一名幸存者因为没有食物，在愤怒中逃走了！还剩 ${gameState.survivors} 个幸存者。`);
-                            } else {
-                                addEvent(`一名幸存者因为极度恐慌，悄悄逃走了！还剩 ${gameState.survivors} 个幸存者。`);
+                            const stolenWood = Math.min(gameState.wood, 2);
+                            const stolenWater = Math.min(gameState.water, 2);
+                            
+                            if (stolenWood > 0 || stolenWater > 0) {
+                                gameState.wood -= stolenWood;
+                                gameState.water -= stolenWater;
+                                gameState.survivors--;
+                                
+                                let stolenMsg = '';
+                                if (stolenWood > 0) stolenMsg += `${stolenWood}木材 `;
+                                if (stolenWater > 0) stolenMsg += `${stolenWater}水源 `;
+                                
+                                addEvent(`⚠️ 一名幸存者带着 ${stolenMsg}逃走了！还剩 ${gameState.survivors} 个幸存者。`);
+                                
+                                if (gameState.survivors > 0) {
+                                    const sanityBonus = 10;
+                                    gameState.sanity += sanityBonus;
+                                    gameState.sanity = Math.min(gameState.sanity, 100);
+                                    addEvent(`📊 人数减少后，每人分到的资源更多了，群体理智提高 ${sanityBonus} 点。`);
+                                }
                             }
                         }
                     }
                 }
                 
-                // 低理智时可能偷木材
                 if (gameState.wood > 0 && Math.random() < config.lowSanityStealChance) {
                     const stolen = Math.min(config.lowSanityStealAmount, gameState.wood);
                     gameState.wood -= stolen;
-                    addEvent(`幸存者因为恐慌，偷走了 ${stolen} 个木材！`);
+                    addEvent(`😰 幸存者因为恐慌，偷走了 ${stolen} 个木材！`);
                 }
             }
         }
 
         function buildCabin() {
-            if (!gameState.hasCabin && gameState.wood >= config.cabinCost) {
-                gameState.wood -= config.cabinCost;
+            if (!gameState.hasCabin && gameState.wood >= config.cabinCostWood && gameState.water >= config.cabinCostWater) {
+                gameState.wood -= config.cabinCostWood;
+                gameState.water -= config.cabinCostWater;
                 gameState.hasCabin = true;
-                addEvent(`你用 ${config.cabinCost} 个木材建造了一座木屋！`);
+                addEvent(`🏠 你建造了一座木屋！`);
                 addEvent('木屋效果：火焰消耗减半、理智下降减半、每天+3食物');
                 updateDisplay();
             }
         }
 
-        function tradeWoodForFood(smallTrade = true) {
-            const woodNeeded = smallTrade ? config.tradeSmallWood : config.tradeBigWood;
-            const foodGained = smallTrade ? config.tradeSmallFood : config.tradeBigFood;
-
-            if (gameState.wood >= woodNeeded) {
-                gameState.wood -= woodNeeded;
-                gameState.food += foodGained;
-                addEvent(`你用 ${woodNeeded} 个木材换来了 ${foodGained} 个食物！`);
+        function buildFarm() {
+            if (!gameState.hasFarm && gameState.wood >= config.farmCostWood && gameState.water >= config.farmCostWater) {
+                gameState.wood -= config.farmCostWood;
+                gameState.water -= config.farmCostWater;
+                gameState.hasFarm = true;
+                addEvent(`🌾 你建造了一片稻田！`);
+                addEvent('稻田效果：每天生产 2食物 + 1草药');
                 updateDisplay();
             }
         }
@@ -939,10 +1201,8 @@
             
             addEvent(event.text);
             
-            // 记录之前的火堆时间
             const previousFireTime = gameState.fireTime;
             
-            // 应用事件效果
             if (event.effect.wood) {
                 gameState.wood += event.effect.wood;
                 if (gameState.wood < 0) gameState.wood = 0;
@@ -951,6 +1211,16 @@
             if (event.effect.food) {
                 gameState.food += event.effect.food;
                 if (gameState.food < 0) gameState.food = 0;
+            }
+            
+            if (event.effect.water) {
+                gameState.water += event.effect.water;
+                if (gameState.water < 0) gameState.water = 0;
+            }
+            
+            if (event.effect.herbs) {
+                gameState.herbs += event.effect.herbs;
+                if (gameState.herbs < 0) gameState.herbs = 0;
             }
             
             if (event.effect.fireTime) {
@@ -963,7 +1233,6 @@
                 if (gameState.survivors < 0) gameState.survivors = 0;
             }
             
-            // 如果火堆时间增加了，触发跳动动画
             if (event.effect.fireTime && event.effect.fireTime > 0 && gameState.fireTime > previousFireTime) {
                 triggerFireBounce();
             }
@@ -973,9 +1242,9 @@
             let reason = '';
             
             if (gameState.fireTime <= 0) {
-                reason = '火堆熄灭了，你在寒冷中无法生存...';
+                reason = '🔥 火堆熄灭了，你在寒冷中无法生存...';
             } else if (gameState.survivors <= 0) {
-                reason = '所有幸存者都离开了，你孤独地倒在了荒野中...';
+                reason = '👥 所有幸存者都离开了，你孤独地倒在了荒野中...';
             }
             
             if (reason) {
@@ -993,16 +1262,21 @@
         }
 
         function restartGame() {
-            // 重置游戏状态
             gameState = {
                 fireTime: 60,
                 wood: 10,
                 food: 10,
+                ice: 0,
+                water: 0,
+                herbs: 0,
                 survivors: 1,
                 sanity: 100,
+                loneliness: 0,
+                madness: 0,
                 day: 1,
                 isNight: false,
                 hasCabin: false,
+                hasFarm: false,
                 dayCycleTimer: 0,
                 woodGatherTimer: 0,
                 survivorWoodTimer: 0,
@@ -1010,36 +1284,36 @@
                 eventTimer: 0,
                 sanityCheckTimer: 0,
                 lowSanityStealTimer: 0,
-                isGameOver: false
+                iceToWaterTimer: 0,
+                lonelinessTimer: 0,
+                madnessCheckTimer: 0,
+                isGameOver: false,
+                iceQueue: []
             };
             
-            // 重置 UI
             document.body.classList.remove('night');
             dayIndicator.textContent = `第 ${gameState.day} 天 - 白天`;
             dayIndicator.classList.remove('night');
             dayIndicator.classList.add('day');
             
-            // 清空事件日志
-            eventList.innerHTML = '<div class="event-item">游戏开始了！</div>';
-            
-            // 隐藏游戏结束屏幕
+            eventList.innerHTML = '<div class="event-item">游戏开始了！注意保持火堆燃烧和食物充足。</div>';
             gameOverScreen.style.display = 'none';
             
-            // 更新显示
             updateDisplay();
-            
-            // 重新开始游戏循环
             startGameLoop();
         }
 
         function addEvent(text) {
             const eventItem = document.createElement('div');
-            eventItem.className = 'event-item';
+            eventItem.className = 'event-item new';
             eventItem.textContent = text;
             eventList.insertBefore(eventItem, eventList.firstChild);
             
-            // 限制日志数量
-            while (eventList.children.length > 20) {
+            setTimeout(() => {
+                eventItem.classList.remove('new');
+            }, 2000);
+            
+            while (eventList.children.length > 30) {
                 eventList.removeChild(eventList.lastChild);
             }
         }
@@ -1049,13 +1323,15 @@
             fireTimeEl.textContent = currentFireTime;
             woodCountEl.textContent = gameState.wood;
             foodCountEl.textContent = gameState.food;
+            iceCountEl.textContent = gameState.ice;
+            waterCountEl.textContent = gameState.water;
+            herbCountEl.textContent = gameState.herbs;
             survivorCountEl.textContent = gameState.survivors;
             dayCountEl.textContent = gameState.day;
             
-            // 动态计算发光效果 - 时间越多，光晕越大
             const fireRatio = Math.min(currentFireTime / initialFireTime, 1);
-            const glowRadius = 5 + fireRatio * 30; // 基础5px，最大35px
-            const glowIntensity = 0.3 + fireRatio * 0.7; // 基础0.3，最大1.0
+            const glowRadius = 5 + fireRatio * 30;
+            const glowIntensity = 0.3 + fireRatio * 0.7;
             const glowColor = fireRatio > 0.5 ? 'rgba(255, 107, 53, ' : 'rgba(255, 60, 60, ';
             
             fireTimeEl.style.textShadow = `
@@ -1064,68 +1340,88 @@
                 0 0 ${glowRadius * 0.4}px ${glowColor}${glowIntensity * 0.4})
             `;
             
-            // 更新理智条
-            sanityBarEl.style.width = gameState.sanity + '%';
-            sanityCountEl.textContent = Math.round(gameState.sanity);
-            
-            // 更新理智状态文本和颜色
-            sanityStatusEl.classList.remove('calm', 'anxious', 'panicked');
-            if (gameState.sanity >= 70) {
-                sanityStatusEl.textContent = '平静';
-                sanityStatusEl.classList.add('calm');
-            } else if (gameState.sanity >= 30) {
-                sanityStatusEl.textContent = '焦虑';
-                sanityStatusEl.classList.add('anxious');
+            if (currentFireTime <= config.iceAddThreshold && currentFireTime > 0) {
+                fireWarningEl.textContent = `⚠️ 火堆时间低于20秒，可加冰块！`;
+                fireWarningEl.classList.add('low');
+            } else if (currentFireTime <= 10) {
+                fireWarningEl.textContent = `⚠️ 火堆即将熄灭！`;
+                fireWarningEl.classList.add('low');
             } else {
-                sanityStatusEl.textContent = '恐慌';
-                sanityStatusEl.classList.add('panicked');
+                fireWarningEl.textContent = '';
+                fireWarningEl.classList.remove('low');
             }
             
-            // 更新木屋状态
+            sanityBarEl.style.width = gameState.sanity + '%';
+            sanityCountEl.textContent = Math.round(gameState.sanity);
+            sanityStatusEl.classList.remove('calm', 'anxious', 'panicked');
+            if (gameState.sanity >= 80) {
+                sanityStatusEl.textContent = '平静';
+                sanityStatusEl.style.color = '#27ae60';
+            } else if (gameState.sanity >= 50) {
+                sanityStatusEl.textContent = '焦虑';
+                sanityStatusEl.style.color = '#f39c12';
+            } else {
+                sanityStatusEl.textContent = '恐慌';
+                sanityStatusEl.style.color = '#e74c3c';
+            }
+            
+            const lonelinessPercent = (gameState.loneliness / config.lonelinessMax) * 100;
+            lonelinessBarEl.style.width = lonelinessPercent + '%';
+            lonelinessCountEl.textContent = Math.round(gameState.loneliness);
+            
+            const madnessPercent = (gameState.madness / config.madnessMax) * 100;
+            madnessBarEl.style.width = madnessPercent + '%';
+            madnessCountEl.textContent = Math.round(gameState.madness);
+            
             cabinStatusEl.textContent = gameState.hasCabin ? '已建造' : '未建造';
             cabinStatusEl.style.color = gameState.hasCabin ? '#27ae60' : '#e0e0e0';
             
-            // 更新按钮状态
-            addWoodBtn.disabled = gameState.wood <= 0 || gameState.fireTime <= 0;
-            addSurvivorBtn.disabled = gameState.wood < config.survivorCost;
-            buildCabinBtn.disabled = gameState.hasCabin || gameState.wood < config.cabinCost;
-            tradeWoodFoodBtn.disabled = gameState.wood < config.tradeSmallWood;
-            tradeWoodFoodBigBtn.disabled = gameState.wood < config.tradeBigWood;
+            farmStatusEl.textContent = gameState.hasFarm ? '已建造' : '未建造';
+            farmStatusEl.style.color = gameState.hasFarm ? '#27ae60' : '#e0e0e0';
             
-            // 如果木屋已建造，替换按钮为已建造状态
+            addWoodBtn.disabled = gameState.wood <= 0 || gameState.fireTime <= 0;
+            addIceBtn.disabled = gameState.water <= 0 || gameState.fireTime > config.iceAddThreshold || gameState.fireTime <= 0;
+            addSurvivorBtn.disabled = gameState.wood < config.survivorCost;
+            useHerbBtn.disabled = gameState.herbs <= 0 || gameState.madness <= 0;
+            
+            buildCabinBtn.disabled = gameState.hasCabin || gameState.wood < config.cabinCostWood || gameState.water < config.cabinCostWater;
+            buildFarmBtn.disabled = gameState.hasFarm || gameState.wood < config.farmCostWood || gameState.water < config.farmCostWater;
+            
+            tradeWaterWoodBtn.disabled = gameState.water < config.waterToWoodRate;
+            tradeWoodFoodBtn.disabled = gameState.wood < config.tradeSmallWood;
+            
             if (gameState.hasCabin) {
+                buildCabinBtn.textContent = '已建造';
                 buildCabinBtn.style.display = 'none';
-            } else {
-                buildCabinBtn.style.display = 'inline-block';
+            }
+            
+            if (gameState.hasFarm) {
+                buildFarmBtn.textContent = '已建造';
+                buildFarmBtn.style.display = 'none';
             }
         }
 
         function triggerFireBounce() {
-            // 移除之前的动画
             fireIconEl.classList.remove('bounce');
-            // 强制重排
             void fireIconEl.offsetWidth;
-            // 添加新的动画
             fireIconEl.classList.add('bounce');
-            // 动画结束后移除类
             setTimeout(() => {
                 fireIconEl.classList.remove('bounce');
             }, 300);
         }
 
-        // 事件监听
         addWoodBtn.addEventListener('click', addWood);
+        addIceBtn.addEventListener('click', addIce);
         addSurvivorBtn.addEventListener('click', addSurvivor);
+        useHerbBtn.addEventListener('click', useHerbs);
         buildCabinBtn.addEventListener('click', buildCabin);
+        buildFarmBtn.addEventListener('click', buildFarm);
+        tradeWaterWoodBtn.addEventListener('click', tradeWaterForWood);
         tradeWoodFoodBtn.addEventListener('click', function() {
             tradeWoodForFood(true);
         });
-        tradeWoodFoodBigBtn.addEventListener('click', function() {
-            tradeWoodForFood(false);
-        });
         restartBtn.addEventListener('click', restartGame);
 
-        // 初始化游戏
         updateDisplay();
         startGameLoop();
     </script>
