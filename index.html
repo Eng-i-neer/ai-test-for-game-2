@@ -1,0 +1,2168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生存小游戏</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #2c3e50;
+            color: #d0d0d0;
+            transition: background-color 1s ease;
+        }
+
+        body.night {
+            background-color: #0d0d1a;
+        }
+
+        .game-container {
+            background-color: #34495e;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 600px;
+            border: 1px solid #4a6fa5;
+            transition: background-color 1s ease, border-color 1s ease;
+        }
+
+        body.night .game-container {
+            background-color: #1a1a2e;
+            border-color: #2a2a3e;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 15px;
+            color: #e0e0e0;
+            font-size: 28px;
+        }
+
+        .game-rules {
+            background-color: #2c3e50;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #4a6fa5;
+            font-size: 12px;
+            color: #b0c4de;
+        }
+
+        body.night .game-rules {
+            background-color: #16213e;
+            border-color: #2a2a3e;
+        }
+
+        .game-rules h4 {
+            color: #f39c12;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .game-rules p {
+            margin-bottom: 5px;
+            line-height: 1.5;
+        }
+
+        .status-panel {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .status-item {
+            background-color: #4a6fa5;
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            border: 1px solid #5a7fb5;
+            transition: background-color 1s ease, border-color 1s ease;
+        }
+
+        body.night .status-item {
+            background-color: #2a2a3e;
+            border-color: #3a3a4e;
+        }
+
+        .status-label {
+            font-size: 12px;
+            color: #c0c0c0;
+            margin-bottom: 5px;
+        }
+
+        .status-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #f0f0f0;
+        }
+
+        .fire-timer {
+            background-color: #4a6fa5;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            border: 1px solid #5a7fb5;
+            transition: background-color 1s ease, border-color 1s ease;
+        }
+
+        body.night .fire-timer {
+            background-color: #2a2a3e;
+            border-color: #3a3a4e;
+        }
+
+        .fire-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+            animation: flicker 0.5s infinite alternate;
+            display: inline-block;
+        }
+
+        .fire-icon.bounce {
+            animation: bounce 0.3s ease;
+        }
+
+        @keyframes flicker {
+            0% { opacity: 0.8; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.05); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3) translateY(-10px); }
+        }
+
+        .fire-time {
+            font-size: 36px;
+            font-weight: bold;
+            color: #ff6b35;
+            text-shadow: 0 0 10px rgba(255, 107, 53, 0.5);
+        }
+
+        .fire-warning {
+            color: #f39c12;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .fire-warning.low {
+            color: #e74c3c;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .progress-container {
+            background-color: #4a6fa5;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #5a7fb5;
+            transition: background-color 1s ease, border-color 1s ease;
+        }
+
+        body.night .progress-container {
+            background-color: #2a2a3e;
+            border-color: #3a3a4e;
+        }
+
+        .progress-label {
+            font-size: 13px;
+            color: #c0c0c0;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar-container {
+            height: 18px;
+            background-color: #1a1a2e;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #3a3a4e;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #e74c3c, #f39c12, #27ae60);
+            transition: width 0.5s ease;
+        }
+
+        .progress-value {
+            text-align: center;
+            margin-top: 5px;
+            font-size: 13px;
+            color: #e0e0e0;
+        }
+
+        .building-section {
+            background-color: #4a6fa5;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #5a7fb5;
+            transition: background-color 1s ease, border-color 1s ease;
+        }
+
+        body.night .building-section {
+            background-color: #2a2a3e;
+            border-color: #3a3a4e;
+        }
+
+        .building-section h3 {
+            color: #e0e0e0;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .building-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .building-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .building-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .building-name {
+            font-weight: bold;
+            color: #e0e0e0;
+            font-size: 14px;
+        }
+
+        .building-desc {
+            font-size: 11px;
+            color: #a0a0a0;
+            margin-top: 2px;
+        }
+
+        .building-cost {
+            font-size: 11px;
+            color: #f39c12;
+            margin-top: 2px;
+        }
+
+        .build-btn {
+            background-color: #27ae60;
+            color: white;
+            padding: 8px 12px;
+            font-size: 13px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .build-btn:hover:not(:disabled) {
+            background-color: #219a52;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.4);
+        }
+
+        .build-btn:disabled {
+            background-color: #555555;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .built-status {
+            color: #27ae60;
+            font-weight: bold;
+            padding: 8px 12px;
+            font-size: 13px;
+        }
+
+        .trade-section {
+            background-color: #4a6fa5;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #5a7fb5;
+            transition: background-color 1s ease, border-color 1s ease;
+        }
+
+        body.night .trade-section {
+            background-color: #2a2a3e;
+            border-color: #3a3a4e;
+        }
+
+        .trade-section h3 {
+            color: #e0e0e0;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .trade-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .trade-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .trade-rate {
+            color: #e0e0e0;
+            font-size: 13px;
+        }
+
+        .trade-btn {
+            background-color: #3498db;
+            color: white;
+            padding: 8px 12px;
+            font-size: 13px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .trade-btn:hover:not(:disabled) {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .trade-btn:disabled {
+            background-color: #555555;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .game-controls {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 12px 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .add-wood-btn {
+            background-color: #e67e22;
+            color: white;
+        }
+
+        .add-wood-btn:hover:not(:disabled) {
+            background-color: #d35400;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(230, 126, 34, 0.4);
+        }
+
+        .add-ice-btn {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .add-ice-btn:hover:not(:disabled) {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .add-survivor-btn {
+            background-color: #9b59b6;
+            color: white;
+        }
+
+        .add-survivor-btn:hover:not(:disabled) {
+            background-color: #8e44ad;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(155, 89, 182, 0.4);
+        }
+
+        .use-herb-btn {
+            background-color: #27ae60;
+            color: white;
+        }
+
+        .use-herb-btn:hover:not(:disabled) {
+            background-color: #219a52;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.4);
+        }
+
+        .event-log {
+            background-color: #4a6fa5;
+            border-radius: 10px;
+            padding: 15px;
+            max-height: 180px;
+            overflow-y: auto;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            border: 1px solid #5a7fb5;
+            transition: background-color 1s ease, border-color 1s ease;
+        }
+
+        body.night .event-log {
+            background-color: #2a2a3e;
+            border-color: #3a3a4e;
+        }
+
+        .event-log h3 {
+            margin-bottom: 10px;
+            color: #e0e0e0;
+            font-size: 14px;
+        }
+
+        .event-item {
+            padding: 5px 0;
+            border-bottom: 1px solid #5a7fb5;
+            font-size: 12px;
+            color: #c0c0c0;
+            transition: border-color 1s ease;
+        }
+
+        body.night .event-item {
+            border-bottom-color: #3a3a4e;
+        }
+
+        .event-item:last-child {
+            border-bottom: none;
+        }
+
+        .event-item.new {
+            color: #f39c12;
+            font-weight: bold;
+        }
+
+        .game-over-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .game-over-content {
+            background-color: #2a2a3e;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            border: 1px solid #3a3a4e;
+        }
+
+        .game-over-content h2 {
+            font-size: 32px;
+            color: #e74c3c;
+            margin-bottom: 20px;
+        }
+
+        .game-over-content p {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: #e0e0e0;
+        }
+
+        .restart-btn {
+            background-color: #27ae60;
+            color: white;
+            padding: 15px 30px;
+            margin-top: 20px;
+            font-size: 16px;
+        }
+
+        .restart-btn:hover {
+            background-color: #219a52;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.4);
+        }
+
+        .day-indicator {
+            text-align: center;
+            margin-bottom: 12px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .day-indicator.day {
+            color: #f39c12;
+        }
+
+        .day-indicator.night {
+            color: #3498db;
+        }
+
+        .day-indicator::before {
+            content: '';
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        .day-indicator.day::before {
+            content: '☀️';
+        }
+
+        .day-indicator.night::before {
+            content: '🌙';
+        }
+
+        .latest-event {
+            background-color: #f39c12;
+            color: #1a1a2e;
+            border-radius: 8px;
+            padding: 10px 15px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            font-size: 14px;
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dual-progress {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .dual-progress .progress-container {
+            margin-bottom: 0;
+        }
+
+        .mode-selection-screen {
+            display: flex;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .mode-selection-content {
+            background-color: #2c3e50;
+            border-radius: 20px;
+            padding: 50px;
+            text-align: center;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.8);
+            border: 2px solid #4a6fa5;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .mode-selection-content h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #f39c12;
+        }
+
+        .mode-selection-content p {
+            font-size: 14px;
+            color: #b0c4de;
+            margin-bottom: 40px;
+        }
+
+        .mode-button {
+            display: block;
+            width: 100%;
+            padding: 20px 30px;
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .mode-button:last-child {
+            margin-bottom: 0;
+        }
+
+        .mode-button.normal {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .mode-button.normal:hover {
+            background-color: #2980b9;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.5);
+        }
+
+        .mode-button.learning {
+            background: linear-gradient(135deg, #f39c12, #e74c3c);
+            color: white;
+        }
+
+        .mode-button.learning:hover {
+            background: linear-gradient(135deg, #e67e22, #c0392b);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(243, 156, 18, 0.5);
+        }
+
+        .mode-button:active {
+            transform: translateY(0);
+        }
+
+        .word-card-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+
+        .word-card-overlay.show {
+            display: flex;
+        }
+
+        .word-card {
+            background-color: #2c3e50;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.8);
+            border: 2px solid #4a6fa5;
+            max-width: 450px;
+            width: 90%;
+        }
+
+        .word-card h3 {
+            font-size: 14px;
+            color: #b0c4de;
+            margin-bottom: 20px;
+        }
+
+        .word-card .word {
+            font-size: 42px;
+            font-weight: bold;
+            color: #f39c12;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+        }
+
+        .word-card .word-phonetic {
+            font-size: 16px;
+            color: #95a5a6;
+            margin-bottom: 20px;
+        }
+
+        .word-card .options {
+            display: grid;
+            gap: 15px;
+        }
+
+        .word-card .option-btn {
+            background-color: #34495e;
+            color: #e0e0e0;
+            padding: 18px;
+            font-size: 15px;
+            border: 2px solid #4a6fa5;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .word-card .option-btn:hover {
+            background-color: #4a6fa5;
+            transform: translateY(-2px);
+        }
+
+        .word-card .option-btn:active {
+            transform: translateY(0);
+        }
+
+        .word-card .option-btn.correct {
+            background-color: #27ae60;
+            border-color: #27ae60;
+            color: white;
+        }
+
+        .word-card .option-btn.wrong {
+            background-color: #e74c3c;
+            border-color: #e74c3c;
+            color: white;
+        }
+
+        .word-card .result-message {
+            margin-top: 20px;
+            font-size: 16px;
+            font-weight: bold;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .word-card .result-message.success {
+            background-color: rgba(39, 174, 96, 0.3);
+            color: #27ae60;
+        }
+
+        .word-card .result-message.failure {
+            background-color: rgba(231, 76, 60, 0.3);
+            color: #e74c3c;
+        }
+
+        .word-card .action-info {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #95a5a6;
+        }
+
+        .word-card .close-btn {
+            margin-top: 20px;
+            background-color: #555555;
+            color: white;
+            padding: 12px 30px;
+            font-size: 14px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .word-card .close-btn:hover {
+            background-color: #666666;
+        }
+
+        .mode-badge {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .mode-badge.normal-mode {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .mode-badge.learning-mode {
+            background: linear-gradient(135deg, #f39c12, #e74c3c);
+            color: white;
+        }
+
+        .mode-badge.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="mode-badge hidden" id="mode-badge"></div>
+    
+    <div class="mode-selection-screen" id="mode-selection-screen">
+        <div class="mode-selection-content">
+            <h1>🔥 生存小游戏</h1>
+            <p>选择游戏模式开始你的冒险</p>
+            <button class="mode-button normal" id="normal-mode-btn">
+                🎮 普通模式
+                <br><small>直接玩游戏，无需答题</small>
+            </button>
+            <button class="mode-button learning" id="learning-mode-btn">
+                📚 学习模式
+                <br><small>每次操作都需要答对单词</small>
+            </button>
+        </div>
+    </div>
+
+    <div class="word-card-overlay" id="word-card-overlay">
+        <div class="word-card">
+            <h3 id="word-card-action">请选择正确的释义</h3>
+            <div class="word" id="word-card-word"></div>
+            <div class="word-phonetic" id="word-card-phonetic"></div>
+            <div class="options" id="word-card-options"></div>
+            <div class="result-message" id="word-card-result" style="display: none;"></div>
+            <div class="action-info" id="word-card-action-info" style="display: none;"></div>
+            <button class="close-btn" id="word-card-close-btn" style="display: none;">关闭</button>
+        </div>
+    </div>
+
+    <div class="game-container">
+        <h1>生存小游戏</h1>
+        
+        <div class="latest-event" id="latest-event">
+            选择游戏模式开始！
+        </div>
+        
+        <div class="game-rules">
+            <h4>游戏说明：</h4>
+            <p>• <strong>火堆</strong>：火堆时间低于20秒时可加5冰块，1冰块3秒后化为水源，水源可换木柴</p>
+            <p>• <strong>幸存者</strong>：理智低于80时可能带走资源；人数越少，每人分到的资源越多（理智提高）</p>
+            <p>• <strong>孤独值</strong>：按天计算，人数越少孤独值越高；超过30可能有人发疯</p>
+            <p>• <strong>疯狂值</strong>：发疯者会被驱离，导致群体理智降低；草药可降低疯狂值</p>
+            <p>• <strong>建筑</strong>：木屋需30木柴+10水源，稻田每天生产食物和草药（唯一来源）</p>
+        </div>
+        
+        <div class="day-indicator day" id="day-indicator">
+            第 <span id="day-count">1</span> 天 - 白天
+        </div>
+        
+        <div class="fire-timer">
+            <div class="fire-icon">🔥</div>
+            <div class="status-label">火堆剩余时间</div>
+            <div class="fire-time" id="fire-time">60</div>
+            <div class="fire-warning" id="fire-warning"></div>
+        </div>
+        
+        <div class="status-panel">
+            <div class="status-item">
+                <div class="status-label">🪵 木材</div>
+                <div class="status-value" id="wood-count">10</div>
+            </div>
+            <div class="status-item">
+                <div class="status-label">🍖 食物</div>
+                <div class="status-value" id="food-count">10</div>
+            </div>
+            <div class="status-item">
+                <div class="status-label">❄️ 冰块</div>
+                <div class="status-value" id="ice-count">0</div>
+            </div>
+            <div class="status-item">
+                <div class="status-label">💧 水源</div>
+                <div class="status-value" id="water-count">0</div>
+            </div>
+        </div>
+        
+        <div class="status-panel">
+            <div class="status-item">
+                <div class="status-label">👥 幸存者</div>
+                <div class="status-value" id="survivor-count">1</div>
+            </div>
+            <div class="status-item">
+                <div class="status-label">🏠 木屋</div>
+                <div class="status-value" id="cabin-status">未建造</div>
+            </div>
+            <div class="status-item">
+                <div class="status-label">🌾 稻田</div>
+                <div class="status-value" id="farm-status">未建造</div>
+            </div>
+            <div class="status-item">
+                <div class="status-label">🌿 草药</div>
+                <div class="status-value" id="herb-count">0</div>
+            </div>
+        </div>
+        
+        <div class="dual-progress">
+            <div class="progress-container">
+                <div class="progress-label">理智值</div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="sanity-bar" style="width: 100%;"></div>
+                </div>
+                <div class="progress-value">
+                    <span id="sanity-count">100</span>%
+                    <span id="sanity-status" style="color: #27ae60;">平静</span>
+                </div>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-label">孤独值</div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="loneliness-bar" style="width: 0%; background: linear-gradient(90deg, #27ae60, #f39c12, #e74c3c);"></div>
+                </div>
+                <div class="progress-value">
+                    <span id="loneliness-count">0</span>/100
+                </div>
+            </div>
+        </div>
+        
+        <div class="progress-container" style="margin-top: 15px;">
+            <div class="progress-label">疯狂值</div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="madness-bar" style="width: 0%; background: linear-gradient(90deg, #3498db, #9b59b6, #e74c3c);"></div>
+            </div>
+            <div class="progress-value">
+                <span id="madness-count">0</span>/100
+            </div>
+        </div>
+        
+        <div class="building-section">
+            <h3>建筑</h3>
+            <div class="building-item">
+                <div class="building-info">
+                    <span class="building-name">🏠 木屋</span>
+                    <span class="building-desc">火焰消耗减半、理智下降减半、安全感提升</span>
+                    <span class="building-cost">需要：30 木材 + 10 水源</span>
+                </div>
+                <button class="build-btn" id="build-cabin-btn">建造</button>
+            </div>
+            <div class="building-item">
+                <div class="building-info">
+                    <span class="building-name">🌾 稻田</span>
+                    <span class="building-desc">每天生产 2 食物 + 1 草药</span>
+                    <span class="building-cost">需要：20 木材 + 5 水源</span>
+                </div>
+                <button class="build-btn" id="build-farm-btn">建造</button>
+            </div>
+        </div>
+        
+        <div class="trade-section">
+            <h3>交易市场</h3>
+            <div class="trade-item">
+                <span class="trade-rate">💧 5 水源 → 🪵 8 木材</span>
+                <button class="trade-btn" id="trade-water-wood-btn">交易</button>
+            </div>
+            <div class="trade-item">
+                <span class="trade-rate">🪵 5 木材 → 🍖 3 食物</span>
+                <button class="trade-btn" id="trade-wood-food-btn">交易</button>
+            </div>
+        </div>
+        
+        <div class="game-controls">
+            <button class="add-wood-btn" id="add-wood-btn">添柴 (1木材)</button>
+            <button class="add-ice-btn" id="add-ice-btn">加冰块 (1水源)</button>
+            <button class="add-survivor-btn" id="add-survivor-btn">招募 (10木材)</button>
+        </div>
+        
+        <div class="game-controls">
+            <button class="use-herb-btn" id="use-herb-btn">使用草药 (降疯狂)</button>
+        </div>
+        
+        <div class="event-log">
+            <h3>事件日志</h3>
+            <div id="event-list">
+                <div class="event-item">游戏开始了！注意保持火堆燃烧和食物充足。</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="game-over-screen" id="game-over-screen">
+        <div class="game-over-content">
+            <h2>游戏结束</h2>
+            <p id="game-over-reason"></p>
+            <p>你生存了 <span id="survival-days">1</span> 天</p>
+            <button class="restart-btn" id="restart-btn">重新开始</button>
+        </div>
+    </div>
+
+    <script>
+        // 游戏状态
+        let gameState = {
+            fireTime: 60,
+            wood: 10,
+            food: 10,
+            ice: 0,
+            water: 0,
+            herbs: 0,
+            survivors: 1,
+            sanity: 100,
+            loneliness: 0,
+            madness: 0,
+            day: 1,
+            isNight: false,
+            hasCabin: false,
+            hasFarm: false,
+            canAddIce: true,
+            prevFireTimeAboveThreshold: true,
+            dayCycleTimer: 0,
+            woodGatherTimer: 0,
+            survivorWoodTimer: 0,
+            foodConsumeTimer: 0,
+            eventTimer: 0,
+            sanityCheckTimer: 0,
+            lowSanityStealTimer: 0,
+            madnessCheckTimer: 0,
+            isGameOver: false,
+            iceQueue: []
+        };
+
+        // DOM 元素
+        const fireTimeEl = document.getElementById('fire-time');
+        const fireIconEl = document.querySelector('.fire-icon');
+        const fireWarningEl = document.getElementById('fire-warning');
+        const woodCountEl = document.getElementById('wood-count');
+        const foodCountEl = document.getElementById('food-count');
+        const iceCountEl = document.getElementById('ice-count');
+        const waterCountEl = document.getElementById('water-count');
+        const herbCountEl = document.getElementById('herb-count');
+        const survivorCountEl = document.getElementById('survivor-count');
+        const sanityBarEl = document.getElementById('sanity-bar');
+        const sanityCountEl = document.getElementById('sanity-count');
+        const sanityStatusEl = document.getElementById('sanity-status');
+        const lonelinessBarEl = document.getElementById('loneliness-bar');
+        const lonelinessCountEl = document.getElementById('loneliness-count');
+        const madnessBarEl = document.getElementById('madness-bar');
+        const madnessCountEl = document.getElementById('madness-count');
+        const cabinStatusEl = document.getElementById('cabin-status');
+        const farmStatusEl = document.getElementById('farm-status');
+        const dayCountEl = document.getElementById('day-count');
+        const dayIndicator = document.getElementById('day-indicator');
+        const addWoodBtn = document.getElementById('add-wood-btn');
+        const addIceBtn = document.getElementById('add-ice-btn');
+        const addSurvivorBtn = document.getElementById('add-survivor-btn');
+        const useHerbBtn = document.getElementById('use-herb-btn');
+        const buildCabinBtn = document.getElementById('build-cabin-btn');
+        const buildFarmBtn = document.getElementById('build-farm-btn');
+        const tradeWaterWoodBtn = document.getElementById('trade-water-wood-btn');
+        const tradeWoodFoodBtn = document.getElementById('trade-wood-food-btn');
+        const eventList = document.getElementById('event-list');
+        const latestEventEl = document.getElementById('latest-event');
+        const gameOverScreen = document.getElementById('game-over-screen');
+        const gameOverReason = document.getElementById('game-over-reason');
+        const survivalDays = document.getElementById('survival-days');
+        const restartBtn = document.getElementById('restart-btn');
+
+        // 模式选择和单词卡片相关的DOM元素
+        const modeSelectionScreen = document.getElementById('mode-selection-screen');
+        const normalModeBtn = document.getElementById('normal-mode-btn');
+        const learningModeBtn = document.getElementById('learning-mode-btn');
+        const modeBadge = document.getElementById('mode-badge');
+        
+        const wordCardOverlay = document.getElementById('word-card-overlay');
+        const wordCardAction = document.getElementById('word-card-action');
+        const wordCardWord = document.getElementById('word-card-word');
+        const wordCardPhonetic = document.getElementById('word-card-phonetic');
+        const wordCardOptions = document.getElementById('word-card-options');
+        const wordCardResult = document.getElementById('word-card-result');
+        const wordCardActionInfo = document.getElementById('word-card-action-info');
+        const wordCardCloseBtn = document.getElementById('word-card-close-btn');
+
+        // 游戏模式：'normal' 普通模式, 'learning' 学习模式
+        let gameMode = null;
+        
+        // 当前等待执行的回调（用于单词测试成功后执行）
+        let pendingActionCallback = null;
+        let pendingActionInfo = '';
+
+        // 单词库（英语单词-中文释义）
+        const vocabulary = [
+            { word: 'survive', phonetic: '/sərˈvaɪv/', meaning: '生存；幸存', options: ['生存；幸存', '繁荣；发展', '战斗；斗争', '逃跑；逃离'] },
+            { word: 'fire', phonetic: '/ˈfaɪər/', meaning: '火；火焰', options: ['火；火焰', '水；液体', '空气；气体', '土；土壤'] },
+            { word: 'wood', phonetic: '/wʊd/', meaning: '木材；木头', options: ['木材；木头', '金属；钢铁', '塑料；塑胶', '玻璃；玻璃制品'] },
+            { word: 'food', phonetic: '/fuːd/', meaning: '食物；食品', options: ['食物；食品', '饮料；饮品', '药物；药品', '燃料；燃料'] },
+            { word: 'water', phonetic: '/ˈwɔːtər/', meaning: '水；海水', options: ['水；海水', '火；火焰', '风；气流', '土；土壤'] },
+            { word: 'ice', phonetic: '/aɪs/', meaning: '冰；冰块', options: ['冰；冰块', '水；液体', '蒸汽；水蒸气', '雪；雪花'] },
+            { word: 'cabin', phonetic: '/ˈkæbɪn/', meaning: '小屋；木屋', options: ['小屋；木屋', '宫殿；城堡', '公寓；套房', '帐篷；帐棚'] },
+            { word: 'farm', phonetic: '/fɑːrm/', meaning: '农场；农田', options: ['农场；农田', '工厂；制造厂', '商店；店铺', '学校；学院'] },
+            { word: 'herb', phonetic: '/ɜːrb/', meaning: '草药；草本植物', options: ['草药；草本植物', '树木；乔木', '灌木；灌木丛', '花朵；花卉'] },
+            { word: 'survivor', phonetic: '/sərˈvaɪvər/', meaning: '幸存者；生还者', options: ['幸存者；生还者', '胜利者；获胜者', '失败者；输家', '战士；士兵'] },
+            { word: 'sanity', phonetic: '/ˈsænəti/', meaning: '理智；心智健全', options: ['理智；心智健全', '疯狂；精神错乱', '愤怒；怒火', '悲伤；悲痛'] },
+            { word: 'loneliness', phonetic: '/ˈloʊnlinəs/', meaning: '孤独；寂寞', options: ['孤独；寂寞', '快乐；幸福', '愤怒；怒火', '恐惧；害怕'] },
+            { word: 'madness', phonetic: '/ˈmædnəs/', meaning: '疯狂；精神错乱', options: ['疯狂；精神错乱', '理智；心智健全', '平静；宁静', '快乐；幸福'] },
+            { word: 'day', phonetic: '/deɪ/', meaning: '白天；一天', options: ['白天；一天', '夜晚；晚上', '早晨；清晨', '黄昏；傍晚'] },
+            { word: 'night', phonetic: '/naɪt/', meaning: '夜晚；晚上', options: ['夜晚；晚上', '白天；一天', '早晨；清晨', '黄昏；傍晚'] },
+            { word: 'warm', phonetic: '/wɔːrm/', meaning: '温暖的；暖和的', options: ['温暖的；暖和的', '寒冷的；冷的', '炎热的；热的', '凉爽的；凉的'] },
+            { word: 'cold', phonetic: '/koʊld/', meaning: '寒冷的；冷的', options: ['寒冷的；冷的', '温暖的；暖和的', '炎热的；热的', '凉爽的；凉的'] },
+            { word: 'hungry', phonetic: '/ˈhʌŋɡri/', meaning: '饥饿的；渴望的', options: ['饥饿的；渴望的', '饱的；满的', '口渴的；口干的', '疲倦的；疲劳的'] },
+            { word: 'thirsty', phonetic: '/ˈθɜːrsti/', meaning: '口渴的；口干的', options: ['口渴的；口干的', '饱的；满的', '饥饿的；渴望的', '疲倦的；疲劳的'] },
+            { word: 'safe', phonetic: '/seɪf/', meaning: '安全的；平安的', options: ['安全的；平安的', '危险的；不安全的', '快速的；迅速的', '缓慢的；慢的'] },
+            { word: 'danger', phonetic: '/ˈdeɪndʒər/', meaning: '危险；风险', options: ['危险；风险', '安全；平安', '机会；机遇', '挑战；困难'] },
+            { word: 'help', phonetic: '/help/', meaning: '帮助；协助', options: ['帮助；协助', '阻碍；妨碍', '攻击；进攻', '防御；防守'] },
+            { word: 'rescue', phonetic: '/ˈreskjuː/', meaning: '营救；救援', options: ['营救；救援', '遗弃；抛弃', '攻击；进攻', '逃跑；逃离'] },
+            { word: 'shelter', phonetic: '/ˈʃeltər/', meaning: '庇护所；避难所', options: ['庇护所；避难所', '暴露；显露', '攻击；进攻', '逃跑；逃离'] },
+            { word: 'supply', phonetic: '/səˈplaɪ/', meaning: '补给；供应', options: ['补给；供应', '消耗；耗尽', '浪费；挥霍', '储存；存储'] },
+            { word: 'gather', phonetic: '/ˈɡæðər/', meaning: '收集；聚集', options: ['收集；聚集', '分散；散开', '攻击；进攻', '逃跑；逃离'] },
+            { word: 'hunt', phonetic: '/hʌnt/', meaning: '打猎；搜寻', options: ['打猎；搜寻', '逃跑；逃离', '隐藏；躲藏', '睡觉；休息'] },
+            { word: 'explore', phonetic: '/ɪkˈsplɔːr/', meaning: '探索；探险', options: ['探索；探险', '隐藏；躲藏', '攻击；进攻', '逃跑；逃离'] },
+            { word: 'build', phonetic: '/bɪld/', meaning: '建造；建立', options: ['建造；建立', '破坏；摧毁', '修理；修复', '移动；搬运'] },
+            { word: 'destroy', phonetic: '/dɪˈstrɔɪ/', meaning: '破坏；摧毁', options: ['破坏；摧毁', '建造；建立', '修理；修复', '移动；搬运'] },
+            { word: 'repair', phonetic: '/rɪˈper/', meaning: '修理；修复', options: ['修理；修复', '破坏；摧毁', '建造；建立', '移动；搬运'] },
+            { word: 'trade', phonetic: '/treɪd/', meaning: '交易；贸易', options: ['交易；贸易', '赠送；捐赠', '偷窃；盗窃', '丢失；失去'] },
+            { word: 'share', phonetic: '/ʃer/', meaning: '分享；共享', options: ['分享；共享', '独占；独享', '偷窃；盗窃', '丢失；失去'] },
+            { word: 'steal', phonetic: '/stiːl/', meaning: '偷窃；盗窃', options: ['偷窃；盗窃', '赠送；捐赠', '分享；共享', '获得；得到'] },
+            { word: 'gain', phonetic: '/ɡeɪn/', meaning: '获得；得到', options: ['获得；得到', '丢失；失去', '赠送；捐赠', '分享；共享'] },
+            { word: 'lose', phonetic: '/luːz/', meaning: '丢失；失去', options: ['丢失；失去', '获得；得到', '赠送；捐赠', '分享；共享'] },
+            { word: 'panic', phonetic: '/ˈpænɪk/', meaning: '恐慌；惊慌', options: ['恐慌；惊慌', '平静；宁静', '快乐；幸福', '悲伤；悲痛'] },
+            { word: 'calm', phonetic: '/kɑːm/', meaning: '平静的；宁静的', options: ['平静的；宁静的', '恐慌的；惊慌的', '愤怒的；发火的', '悲伤的；悲痛的'] },
+            { word: 'hope', phonetic: '/hoʊp/', meaning: '希望；期望', options: ['希望；期望', '绝望；失望', '恐惧；害怕', '愤怒；怒火'] },
+            { word: 'despair', phonetic: '/dɪˈsper/', meaning: '绝望；失望', options: ['绝望；失望', '希望；期望', '快乐；幸福', '平静；宁静'] },
+            { word: 'courage', phonetic: '/ˈkɜːrɪdʒ/', meaning: '勇气；胆量', options: ['勇气；胆量', '恐惧；害怕', '悲伤；悲痛', '愤怒；怒火'] },
+            { word: 'fear', phonetic: '/fɪr/', meaning: '恐惧；害怕', options: ['恐惧；害怕', '勇气；胆量', '快乐；幸福', '平静；宁静'] },
+            { word: 'strength', phonetic: '/streŋθ/', meaning: '力量；力气', options: ['力量；力气', '弱点；缺点', '快乐；幸福', '悲伤；悲痛'] },
+            { word: 'weakness', phonetic: '/ˈwiːknəs/', meaning: '弱点；缺点', options: ['弱点；缺点', '力量；力气', '勇气；胆量', '恐惧；害怕'] },
+            { word: 'victory', phonetic: '/ˈvɪktəri/', meaning: '胜利；成功', options: ['胜利；成功', '失败；失利', '平局；不分胜负', '放弃；投降'] },
+            { word: 'defeat', phonetic: '/dɪˈfiːt/', meaning: '失败；失利', options: ['失败；失利', '胜利；成功', '平局；不分胜负', '放弃；投降'] }
+        ];
+
+        // 游戏配置 - 添加初始火堆时间用于计算发光效果
+        const initialFireTime = 60;
+
+        // 游戏配置
+        const config = {
+            dayCycleSeconds: 30,
+            woodGatherInterval: 5,
+            woodGatherAmount: 1,
+            survivorWoodInterval: 10,
+            survivorWoodAmount: 1,
+            survivorCost: 10,
+            foodConsumeInterval: 8,
+            foodConsumeAmount: 1,
+            nightFireConsumeMultiplier: 2,
+            addWoodTime: 15,
+            eventInterval: 10,
+            eventChance: 0.3,
+            
+            cabinCostWood: 30,
+            cabinCostWater: 10,
+            cabinFireConsumeMultiplier: 0.5,
+            cabinSanityProtection: 0.5,
+            cabinDailyFood: 3,
+            
+            farmCostWood: 20,
+            farmCostWater: 5,
+            farmDailyFood: 2,
+            farmDailyHerbs: 1,
+            
+            sanityCheckInterval: 5,
+            lowFireTimeThreshold: 20,
+            sanityDecreaseRate: 5,
+            
+            lowSanityThreshold: 80,
+            lowSanityStealInterval: 10,
+            lowSanityStealChance: 0.15,
+            lowSanityStealAmount: 1,
+            
+            iceAddThreshold: 20,
+            iceAddAmount: 5,
+            iceToWaterTime: 3,
+            waterToWoodRate: 5,
+            waterToWoodAmount: 8,
+            
+            lonelinessDecreasePerSurvivor: 15,
+            lonelinessThreshold: 30,
+            lonelinessMax: 100,
+            
+            madnessIncreaseRate: 5,
+            madnessDecreasePerHerb: 20,
+            madnessThreshold: 50,
+            madnessMax: 100,
+            madnessSanityHit: 15,
+            
+            tradeSmallWood: 5,
+            tradeSmallFood: 3,
+            
+            maxIceToWater: 10
+        };
+
+        // 随机事件列表（草药只能从稻田获得）
+        const randomEvents = [
+            { type: 'good', text: '你发现了一些木材！', effect: { wood: 3 } },
+            { type: 'good', text: '你找到了一些食物！', effect: { food: 3 } },
+            { type: 'good', text: '你发现了一个水源！', effect: { water: 5 } },
+            { type: 'good', text: '天空放晴了，火堆燃烧得更旺了！', effect: { fireTime: 10 } },
+            { type: 'bad', text: '一只野兽偷走了一些木材！', effect: { wood: -2 } },
+            { type: 'bad', text: '你的食物被淋湿了一部分！', effect: { food: -2 } },
+            { type: 'bad', text: '一阵风吹灭了一些火苗！', effect: { fireTime: -10 } },
+            { type: 'good', text: '你遇到了友好的幸存者，他们分享了一些资源！', effect: { wood: 2, food: 2 } },
+            { type: 'bad', text: '暴风雨来袭，火堆受到影响！', effect: { fireTime: -15 } },
+            { type: 'good', text: '一名迷路的幸存者加入了你的队伍！', effect: { survivors: 1 } }
+        ];
+
+        // 游戏循环
+        let gameLoop;
+
+        function startGameLoop() {
+            gameLoop = setInterval(updateGame, 1000);
+        }
+
+        function updateGame() {
+            if (gameState.isGameOver) return;
+
+            // 记录上一帧火堆时间是否高于阈值
+            const prevFireTimeAboveThreshold = gameState.fireTime > config.iceAddThreshold;
+
+            // 更新火堆时间（考虑木屋的影响）
+            let fireConsume = 1;
+            if (gameState.isNight) {
+                fireConsume *= config.nightFireConsumeMultiplier;
+            }
+            if (gameState.hasCabin) {
+                fireConsume *= config.cabinFireConsumeMultiplier;
+            }
+            gameState.fireTime -= fireConsume;
+            if (gameState.fireTime < 0) gameState.fireTime = 0;
+
+            // 检测火堆时间从高于20秒降到低于20秒的瞬间
+            if (prevFireTimeAboveThreshold && gameState.fireTime <= config.iceAddThreshold && gameState.fireTime > 0) {
+                gameState.canAddIce = true;
+                addEvent(`⚠️ 火堆时间低于20秒，可以加冰块了！`);
+            }
+
+            // 如果火堆时间高于阈值，重置可以加冰块的状态
+            if (gameState.fireTime > config.iceAddThreshold) {
+                gameState.canAddIce = false;
+            }
+
+            // 更新各种计时器
+            gameState.dayCycleTimer++;
+            gameState.woodGatherTimer++;
+            gameState.survivorWoodTimer++;
+            gameState.foodConsumeTimer++;
+            gameState.eventTimer++;
+            gameState.sanityCheckTimer++;
+            gameState.lowSanityStealTimer++;
+            gameState.madnessCheckTimer++;
+
+            // 处理冰块化为水源
+            processIceToWater();
+
+            // 检查白天/夜晚循环
+            if (gameState.dayCycleTimer >= config.dayCycleSeconds) {
+                gameState.dayCycleTimer = 0;
+                toggleDayNight();
+            }
+
+            // 自动获得木材
+            if (gameState.woodGatherTimer >= config.woodGatherInterval) {
+                gameState.woodGatherTimer = 0;
+                gatherWood();
+            }
+
+            // 幸存者获得木材
+            if (gameState.survivorWoodTimer >= config.survivorWoodInterval) {
+                gameState.survivorWoodTimer = 0;
+                survivorGatherWood();
+            }
+
+            // 消耗食物
+            if (gameState.foodConsumeTimer >= config.foodConsumeInterval) {
+                gameState.foodConsumeTimer = 0;
+                consumeFood();
+            }
+
+            // 检查理智值
+            if (gameState.sanityCheckTimer >= config.sanityCheckInterval) {
+                gameState.sanityCheckTimer = 0;
+                checkSanity();
+            }
+
+            // 低理智时可能偷木材
+            if (gameState.lowSanityStealTimer >= config.lowSanityStealInterval) {
+                gameState.lowSanityStealTimer = 0;
+                handleLowSanity();
+            }
+
+            // 检查疯狂值
+            if (gameState.madnessCheckTimer >= 5) {
+                gameState.madnessCheckTimer = 0;
+                checkMadness();
+            }
+
+            // 随机事件
+            if (gameState.eventTimer >= config.eventInterval) {
+                gameState.eventTimer = 0;
+                if (Math.random() < config.eventChance) {
+                    triggerRandomEvent();
+                }
+            }
+
+            // 检查游戏结束条件
+            checkGameOver();
+
+            // 更新显示
+            updateDisplay();
+        }
+
+        function processIceToWater() {
+            // 处理冰块队列
+            const newQueue = [];
+            let waterGained = 0;
+            
+            for (let i = 0; i < gameState.iceQueue.length; i++) {
+                gameState.iceQueue[i]--;
+                if (gameState.iceQueue[i] <= 0) {
+                    // 冰块化为水源
+                    waterGained++;
+                    // 减少显示的冰块数量
+                    if (gameState.ice > 0) {
+                        gameState.ice--;
+                    }
+                } else {
+                    newQueue.push(gameState.iceQueue[i]);
+                }
+            }
+            
+            gameState.iceQueue = newQueue;
+            
+            // 水源增加
+            if (waterGained > 0) {
+                gameState.water += waterGained;
+                addEvent(`❄️ ${waterGained} 个冰块化为了水源！水源 +${waterGained}`);
+            }
+        }
+
+        function toggleDayNight() {
+            gameState.isNight = !gameState.isNight;
+            
+            if (!gameState.isNight) {
+                gameState.day++;
+                if (gameState.hasCabin) {
+                    gameState.food += config.cabinDailyFood;
+                    addEvent(`🏠 木屋为你提供了 ${config.cabinDailyFood} 个食物！`);
+                }
+                if (gameState.hasFarm) {
+                    gameState.food += config.farmDailyFood;
+                    gameState.herbs += config.farmDailyHerbs;
+                    addEvent(`🌾 稻田生产了 ${config.farmDailyFood} 食物和 ${config.farmDailyHerbs} 草药！`);
+                }
+            }
+
+            // 新的一天开始，计算孤独值（按天计算）
+            if (!gameState.isNight) {
+                // 孤独值 = 100 - (幸存者数 * 15)
+                // 1人：85, 2人：70, 3人：55, 4人：40, 5人：25, 6人：10, 7人及以上：0
+                const newLoneliness = config.lonelinessMax - (gameState.survivors * config.lonelinessDecreasePerSurvivor);
+                gameState.loneliness = Math.max(0, Math.min(newLoneliness, config.lonelinessMax));
+                addEvent(`📊 新的一天，孤独值更新为 ${gameState.loneliness}（幸存者数：${gameState.survivors}）`);
+            }
+
+            document.body.classList.toggle('night', gameState.isNight);
+            
+            if (gameState.isNight) {
+                dayIndicator.textContent = `第 ${gameState.day} 天 - 夜晚`;
+                dayIndicator.classList.remove('day');
+                dayIndicator.classList.add('night');
+                addEvent('🌙 夜幕降临，火堆消耗加快！');
+            } else {
+                dayIndicator.textContent = `第 ${gameState.day} 天 - 白天`;
+                dayIndicator.classList.remove('night');
+                dayIndicator.classList.add('day');
+                addEvent('☀️ 太阳升起，新的一天开始了！');
+            }
+        }
+
+        function checkMadness() {
+            if (gameState.loneliness >= config.lonelinessThreshold) {
+                gameState.madness += config.madnessIncreaseRate;
+                gameState.madness = Math.min(gameState.madness, config.madnessMax);
+            }
+            
+            if (gameState.madness >= config.madnessThreshold && gameState.survivors > 1) {
+                if (Math.random() < 0.1) {
+                    addEvent(`⚠️ 一名幸存者因为疯狂被驱离了群体！群体理智下降 ${config.madnessSanityHit} 点。`);
+                    gameState.survivors--;
+                    gameState.sanity -= config.madnessSanityHit;
+                    gameState.sanity = Math.max(0, gameState.sanity);
+                    gameState.madness -= 10;
+                    gameState.madness = Math.max(0, gameState.madness);
+                }
+            }
+        }
+
+        function gatherWood() {
+            gameState.wood += config.woodGatherAmount;
+            addEvent(`你收集了 ${config.woodGatherAmount} 个木材。`);
+        }
+
+        function survivorGatherWood() {
+            const woodGathered = gameState.survivors * config.survivorWoodAmount;
+            if (woodGathered > 0) {
+                gameState.wood += woodGathered;
+                addEvent(`${gameState.survivors} 个幸存者收集了 ${woodGathered} 个木材。`);
+            }
+        }
+
+        function addSurvivor() {
+            if (gameState.wood < config.survivorCost) {
+                addEvent(`❌ 木材不足！需要 ${config.survivorCost} 木材。`);
+                return;
+            }
+            
+            gameState.wood -= config.survivorCost;
+            gameState.survivors++;
+            addEvent(`你用 ${config.survivorCost} 个木材招募了一名新幸存者！现在有 ${gameState.survivors} 个幸存者。`);
+            updateDisplay();
+        }
+
+        function consumeFood() {
+            const foodConsumed = gameState.survivors * config.foodConsumeAmount;
+            gameState.food -= foodConsumed;
+            if (gameState.food < 0) gameState.food = 0;
+            
+            if (foodConsumed > 0) {
+                addEvent(`${gameState.survivors} 个幸存者消耗了 ${foodConsumed} 个食物。`);
+            }
+        }
+
+        function addWood() {
+            if (gameState.wood < 1) {
+                addEvent('❌ 木材不足，无法添柴！');
+                return;
+            }
+            if (gameState.fireTime <= 0) {
+                addEvent('❌ 火堆已经熄灭，无法添柴！');
+                return;
+            }
+            
+            gameState.wood--;
+            gameState.fireTime += config.addWoodTime;
+            addEvent(`🔥 你添了一些柴，火堆时间增加了 ${config.addWoodTime} 秒。`);
+            updateDisplay();
+            triggerFireBounce();
+        }
+
+        function addIce() {
+            // 只能在火堆时间低于20秒时加一次冰块
+            if (gameState.fireTime <= 0) {
+                addEvent('❌ 火堆已经熄灭，无法加冰块！');
+                return;
+            }
+            if (gameState.fireTime > config.iceAddThreshold) {
+                addEvent('❌ 火堆时间高于20秒，无法加冰块！');
+                return;
+            }
+            if (!gameState.canAddIce) {
+                addEvent('❌ 这次火堆周期已经加过冰块了！');
+                return;
+            }
+            
+            gameState.canAddIce = false;
+            
+            // 加5个冰块
+            for (let i = 0; i < config.iceAddAmount; i++) {
+                gameState.ice++;
+                gameState.iceQueue.push(config.iceToWaterTime);
+            }
+            
+            addEvent(`❄️ 你在火堆旁放置了 ${config.iceAddAmount} 个冰块，每个 ${config.iceToWaterTime} 秒后化为水源。`);
+            updateDisplay();
+        }
+
+        function useHerbs() {
+            if (gameState.herbs < 1) {
+                addEvent('❌ 没有草药可用！');
+                return;
+            }
+            if (gameState.madness <= 0) {
+                addEvent('❌ 疯狂值已经为0，不需要使用草药！');
+                return;
+            }
+            
+            gameState.herbs--;
+            gameState.madness -= config.madnessDecreasePerHerb;
+            gameState.madness = Math.max(0, gameState.madness);
+            addEvent(`🌿 你使用了草药，疯狂值降低 ${config.madnessDecreasePerHerb} 点。`);
+            updateDisplay();
+        }
+
+        function tradeWaterForWood() {
+            if (gameState.water < config.waterToWoodRate) {
+                addEvent(`❌ 水源不足！需要 ${config.waterToWoodRate} 水源。`);
+                return;
+            }
+            
+            gameState.water -= config.waterToWoodRate;
+            gameState.wood += config.waterToWoodAmount;
+            addEvent(`💧 你用 ${config.waterToWoodRate} 水源换来了 ${config.waterToWoodAmount} 木材。`);
+            updateDisplay();
+        }
+
+        function tradeWoodForFood(smallTrade = true) {
+            const woodNeeded = smallTrade ? config.tradeSmallWood : config.tradeSmallWood * 2;
+            const foodGained = smallTrade ? config.tradeSmallFood : config.tradeSmallFood * 2 + 1;
+
+            if (gameState.wood < woodNeeded) {
+                addEvent(`❌ 木材不足！需要 ${woodNeeded} 木材。`);
+                return;
+            }
+            
+            gameState.wood -= woodNeeded;
+            gameState.food += foodGained;
+            addEvent(`🪵 你用 ${woodNeeded} 个木材换来了 ${foodGained} 个食物！`);
+            updateDisplay();
+        }
+
+        function checkSanity() {
+            let sanityChanged = false;
+            let sanityDelta = 0;
+
+            if (gameState.fireTime < config.lowFireTimeThreshold && gameState.fireTime > 0) {
+                let decrease = config.sanityDecreaseRate;
+                if (gameState.hasCabin) {
+                    decrease *= config.cabinSanityProtection;
+                }
+                sanityDelta -= decrease;
+                sanityChanged = true;
+            } else if (gameState.fireTime >= config.lowFireTimeThreshold && gameState.sanity < 100) {
+                sanityDelta += 3;
+                sanityChanged = true;
+            }
+
+            if (gameState.food <= 0 && gameState.sanity > 0) {
+                sanityDelta -= 10;
+                sanityChanged = true;
+            }
+
+            if (sanityChanged) {
+                gameState.sanity += sanityDelta;
+                if (gameState.sanity > 100) gameState.sanity = 100;
+                if (gameState.sanity < 0) gameState.sanity = 0;
+            }
+        }
+
+        function handleLowSanity() {
+            if (gameState.sanity < config.lowSanityThreshold && gameState.survivors > 0) {
+                if (gameState.sanity <= 30 || (gameState.food <= 0 && gameState.sanity < 50)) {
+                    if (Math.random() < 0.15) {
+                        if (gameState.survivors > 0) {
+                            const stolenWood = Math.min(gameState.wood, 2);
+                            const stolenWater = Math.min(gameState.water, 2);
+                            
+                            if (stolenWood > 0 || stolenWater > 0) {
+                                gameState.wood -= stolenWood;
+                                gameState.water -= stolenWater;
+                                gameState.survivors--;
+                                
+                                let stolenMsg = '';
+                                if (stolenWood > 0) stolenMsg += `${stolenWood}木材 `;
+                                if (stolenWater > 0) stolenMsg += `${stolenWater}水源 `;
+                                
+                                addEvent(`⚠️ 一名幸存者带着 ${stolenMsg}逃走了！还剩 ${gameState.survivors} 个幸存者。`);
+                                
+                                if (gameState.survivors > 0) {
+                                    const sanityBonus = 10;
+                                    gameState.sanity += sanityBonus;
+                                    gameState.sanity = Math.min(gameState.sanity, 100);
+                                    addEvent(`📊 人数减少后，每人分到的资源更多了，群体理智提高 ${sanityBonus} 点。`);
+                                }
+                            }
+                        }
+                    }
+                }
+                
+                if (gameState.wood > 0 && Math.random() < config.lowSanityStealChance) {
+                    const stolen = Math.min(config.lowSanityStealAmount, gameState.wood);
+                    gameState.wood -= stolen;
+                    addEvent(`😰 幸存者因为恐慌，偷走了 ${stolen} 个木材！`);
+                }
+            }
+        }
+
+        function buildCabin() {
+            if (gameState.hasCabin) {
+                addEvent('❌ 木屋已经建造过了！');
+                return;
+            }
+            if (gameState.wood < config.cabinCostWood) {
+                addEvent(`❌ 木材不足！需要 ${config.cabinCostWood} 木材。`);
+                return;
+            }
+            if (gameState.water < config.cabinCostWater) {
+                addEvent(`❌ 水源不足！需要 ${config.cabinCostWater} 水源。`);
+                return;
+            }
+            
+            gameState.wood -= config.cabinCostWood;
+            gameState.water -= config.cabinCostWater;
+            gameState.hasCabin = true;
+            addEvent(`🏠 你建造了一座木屋！`);
+            addEvent('木屋效果：火焰消耗减半、理智下降减半、每天+3食物');
+            updateDisplay();
+        }
+
+        function buildFarm() {
+            if (gameState.hasFarm) {
+                addEvent('❌ 稻田已经建造过了！');
+                return;
+            }
+            if (gameState.wood < config.farmCostWood) {
+                addEvent(`❌ 木材不足！需要 ${config.farmCostWood} 木材。`);
+                return;
+            }
+            if (gameState.water < config.farmCostWater) {
+                addEvent(`❌ 水源不足！需要 ${config.farmCostWater} 水源。`);
+                return;
+            }
+            
+            gameState.wood -= config.farmCostWood;
+            gameState.water -= config.farmCostWater;
+            gameState.hasFarm = true;
+            addEvent(`🌾 你建造了一片稻田！`);
+            addEvent('稻田效果：每天生产 2食物 + 1草药');
+            updateDisplay();
+        }
+
+        function triggerRandomEvent() {
+            const event = randomEvents[Math.floor(Math.random() * randomEvents.length)];
+            
+            addEvent(event.text);
+            
+            const previousFireTime = gameState.fireTime;
+            
+            if (event.effect.wood) {
+                gameState.wood += event.effect.wood;
+                if (gameState.wood < 0) gameState.wood = 0;
+            }
+            
+            if (event.effect.food) {
+                gameState.food += event.effect.food;
+                if (gameState.food < 0) gameState.food = 0;
+            }
+            
+            if (event.effect.water) {
+                gameState.water += event.effect.water;
+                if (gameState.water < 0) gameState.water = 0;
+            }
+            
+            if (event.effect.herbs) {
+                gameState.herbs += event.effect.herbs;
+                if (gameState.herbs < 0) gameState.herbs = 0;
+            }
+            
+            if (event.effect.fireTime) {
+                gameState.fireTime += event.effect.fireTime;
+                if (gameState.fireTime < 0) gameState.fireTime = 0;
+            }
+            
+            if (event.effect.survivors) {
+                gameState.survivors += event.effect.survivors;
+                if (gameState.survivors < 0) gameState.survivors = 0;
+            }
+            
+            if (event.effect.fireTime && event.effect.fireTime > 0 && gameState.fireTime > previousFireTime) {
+                triggerFireBounce();
+            }
+        }
+
+        function checkGameOver() {
+            let reason = '';
+            
+            if (gameState.fireTime <= 0) {
+                reason = '🔥 火堆熄灭了，你在寒冷中无法生存...';
+            } else if (gameState.survivors <= 0) {
+                reason = '👥 所有幸存者都离开了，你孤独地倒在了荒野中...';
+            }
+            
+            if (reason) {
+                endGame(reason);
+            }
+        }
+
+        function endGame(reason) {
+            gameState.isGameOver = true;
+            clearInterval(gameLoop);
+            
+            gameOverReason.textContent = reason;
+            survivalDays.textContent = gameState.day;
+            gameOverScreen.style.display = 'flex';
+        }
+
+        function restartGame() {
+            gameState = {
+                fireTime: 60,
+                wood: 10,
+                food: 10,
+                ice: 0,
+                water: 0,
+                herbs: 0,
+                survivors: 1,
+                sanity: 100,
+                loneliness: 85,
+                madness: 0,
+                day: 1,
+                isNight: false,
+                hasCabin: false,
+                hasFarm: false,
+                canAddIce: false,
+                prevFireTimeAboveThreshold: true,
+                dayCycleTimer: 0,
+                woodGatherTimer: 0,
+                survivorWoodTimer: 0,
+                foodConsumeTimer: 0,
+                eventTimer: 0,
+                sanityCheckTimer: 0,
+                lowSanityStealTimer: 0,
+                madnessCheckTimer: 0,
+                isGameOver: false,
+                iceQueue: []
+            };
+            
+            document.body.classList.remove('night');
+            dayIndicator.textContent = `第 ${gameState.day} 天 - 白天`;
+            dayIndicator.classList.remove('night');
+            dayIndicator.classList.add('day');
+            
+            latestEventEl.textContent = '游戏开始了！注意保持火堆燃烧和食物充足。';
+            eventList.innerHTML = '<div class="event-item">游戏开始了！注意保持火堆燃烧和食物充足。</div>';
+            gameOverScreen.style.display = 'none';
+            
+            updateDisplay();
+            startGameLoop();
+        }
+
+        function addEvent(text) {
+            // 更新最新日志显示（游戏最上方）
+            latestEventEl.textContent = text;
+            
+            // 重置动画
+            latestEventEl.style.animation = 'none';
+            void latestEventEl.offsetWidth;
+            latestEventEl.style.animation = 'fadeIn 0.5s ease';
+            
+            // 添加到事件日志列表
+            const eventItem = document.createElement('div');
+            eventItem.className = 'event-item new';
+            eventItem.textContent = text;
+            eventList.insertBefore(eventItem, eventList.firstChild);
+            
+            setTimeout(() => {
+                eventItem.classList.remove('new');
+            }, 2000);
+            
+            while (eventList.children.length > 30) {
+                eventList.removeChild(eventList.lastChild);
+            }
+        }
+
+        function updateDisplay() {
+            const currentFireTime = Math.max(0, gameState.fireTime);
+            fireTimeEl.textContent = currentFireTime;
+            woodCountEl.textContent = gameState.wood;
+            foodCountEl.textContent = gameState.food;
+            iceCountEl.textContent = gameState.ice;
+            waterCountEl.textContent = gameState.water;
+            herbCountEl.textContent = gameState.herbs;
+            survivorCountEl.textContent = gameState.survivors;
+            dayCountEl.textContent = gameState.day;
+            
+            const fireRatio = Math.min(currentFireTime / initialFireTime, 1);
+            const glowRadius = 5 + fireRatio * 30;
+            const glowIntensity = 0.3 + fireRatio * 0.7;
+            const glowColor = fireRatio > 0.5 ? 'rgba(255, 107, 53, ' : 'rgba(255, 60, 60, ';
+            
+            fireTimeEl.style.textShadow = `
+                0 0 ${glowRadius}px ${glowColor}${glowIntensity}),
+                0 0 ${glowRadius * 0.7}px ${glowColor}${glowIntensity * 0.7}),
+                0 0 ${glowRadius * 0.4}px ${glowColor}${glowIntensity * 0.4})
+            `;
+            
+            if (currentFireTime <= config.iceAddThreshold && currentFireTime > 0) {
+                fireWarningEl.textContent = `⚠️ 火堆时间低于20秒，可加冰块！`;
+                fireWarningEl.classList.add('low');
+            } else if (currentFireTime <= 10) {
+                fireWarningEl.textContent = `⚠️ 火堆即将熄灭！`;
+                fireWarningEl.classList.add('low');
+            } else {
+                fireWarningEl.textContent = '';
+                fireWarningEl.classList.remove('low');
+            }
+            
+            sanityBarEl.style.width = gameState.sanity + '%';
+            sanityCountEl.textContent = Math.round(gameState.sanity);
+            sanityStatusEl.classList.remove('calm', 'anxious', 'panicked');
+            if (gameState.sanity >= 80) {
+                sanityStatusEl.textContent = '平静';
+                sanityStatusEl.style.color = '#27ae60';
+            } else if (gameState.sanity >= 50) {
+                sanityStatusEl.textContent = '焦虑';
+                sanityStatusEl.style.color = '#f39c12';
+            } else {
+                sanityStatusEl.textContent = '恐慌';
+                sanityStatusEl.style.color = '#e74c3c';
+            }
+            
+            const lonelinessPercent = (gameState.loneliness / config.lonelinessMax) * 100;
+            lonelinessBarEl.style.width = lonelinessPercent + '%';
+            lonelinessCountEl.textContent = Math.round(gameState.loneliness);
+            
+            const madnessPercent = (gameState.madness / config.madnessMax) * 100;
+            madnessBarEl.style.width = madnessPercent + '%';
+            madnessCountEl.textContent = Math.round(gameState.madness);
+            
+            cabinStatusEl.textContent = gameState.hasCabin ? '已建造' : '未建造';
+            cabinStatusEl.style.color = gameState.hasCabin ? '#27ae60' : '#e0e0e0';
+            
+            farmStatusEl.textContent = gameState.hasFarm ? '已建造' : '未建造';
+            farmStatusEl.style.color = gameState.hasFarm ? '#27ae60' : '#e0e0e0';
+            
+            addWoodBtn.disabled = gameState.wood <= 0 || gameState.fireTime <= 0;
+            addIceBtn.disabled = !gameState.canAddIce || gameState.fireTime > config.iceAddThreshold || gameState.fireTime <= 0;
+            addSurvivorBtn.disabled = gameState.wood < config.survivorCost;
+            useHerbBtn.disabled = gameState.herbs <= 0 || gameState.madness <= 0;
+            
+            buildCabinBtn.disabled = gameState.hasCabin || gameState.wood < config.cabinCostWood || gameState.water < config.cabinCostWater;
+            buildFarmBtn.disabled = gameState.hasFarm || gameState.wood < config.farmCostWood || gameState.water < config.farmCostWater;
+            
+            tradeWaterWoodBtn.disabled = gameState.water < config.waterToWoodRate;
+            tradeWoodFoodBtn.disabled = gameState.wood < config.tradeSmallWood;
+            
+            if (gameState.hasCabin) {
+                buildCabinBtn.textContent = '已建造';
+                buildCabinBtn.style.display = 'none';
+            }
+            
+            if (gameState.hasFarm) {
+                buildFarmBtn.textContent = '已建造';
+                buildFarmBtn.style.display = 'none';
+            }
+        }
+
+        function triggerFireBounce() {
+            fireIconEl.classList.remove('bounce');
+            void fireIconEl.offsetWidth;
+            fireIconEl.classList.add('bounce');
+            setTimeout(() => {
+                fireIconEl.classList.remove('bounce');
+            }, 300);
+        }
+
+        // ============================================
+        // 学习模式相关函数
+        // ============================================
+
+        // 启动普通模式
+        function startNormalMode() {
+            gameMode = 'normal';
+            modeSelectionScreen.style.display = 'none';
+            modeBadge.classList.remove('hidden');
+            modeBadge.classList.remove('learning-mode');
+            modeBadge.classList.add('normal-mode');
+            modeBadge.textContent = '🎮 普通模式';
+            
+            latestEventEl.textContent = '游戏开始了！注意保持火堆燃烧和食物充足。';
+            addEvent('游戏开始了！注意保持火堆燃烧和食物充足。');
+            
+            updateDisplay();
+            startGameLoop();
+        }
+
+        // 启动学习模式
+        function startLearningMode() {
+            gameMode = 'learning';
+            modeSelectionScreen.style.display = 'none';
+            modeBadge.classList.remove('hidden');
+            modeBadge.classList.remove('normal-mode');
+            modeBadge.classList.add('learning-mode');
+            modeBadge.textContent = '📚 学习模式';
+            
+            latestEventEl.textContent = '游戏开始了！每次操作都需要答对单词！';
+            addEvent('游戏开始了！学习模式：每次操作都需要答对单词！');
+            
+            updateDisplay();
+            startGameLoop();
+        }
+
+        // 打乱数组（Fisher-Yates洗牌算法）
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        // 显示单词卡片
+        function showWordCard(actionInfo, callback) {
+            // 保存等待执行的回调
+            pendingActionCallback = callback;
+            pendingActionInfo = actionInfo;
+
+            // 随机选择一个单词
+            const randomIndex = Math.floor(Math.random() * vocabulary.length);
+            const wordData = vocabulary[randomIndex];
+
+            // 显示单词信息
+            wordCardAction.textContent = `执行操作：${actionInfo}`;
+            wordCardWord.textContent = wordData.word;
+            wordCardPhonetic.textContent = wordData.phonetic;
+
+            // 准备选项（打乱顺序）
+            const correctAnswer = wordData.meaning;
+            const allOptions = [...wordData.options];
+            const shuffledOptions = shuffleArray(allOptions);
+
+            // 清空选项容器
+            wordCardOptions.innerHTML = '';
+
+            // 添加选项按钮
+            shuffledOptions.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = `${String.fromCharCode(65 + index)}. ${option}`;
+                btn.dataset.option = option;
+                btn.dataset.correct = option === correctAnswer;
+                
+                btn.addEventListener('click', function() {
+                    handleWordAnswer(this);
+                });
+                
+                wordCardOptions.appendChild(btn);
+            });
+
+            // 重置结果显示
+            wordCardResult.style.display = 'none';
+            wordCardActionInfo.style.display = 'none';
+            wordCardCloseBtn.style.display = 'none';
+
+            // 显示单词卡片
+            wordCardOverlay.classList.add('show');
+        }
+
+        // 处理单词答案
+        function handleWordAnswer(clickedBtn) {
+            const isCorrect = clickedBtn.dataset.correct === 'true';
+            const correctAnswer = document.querySelector('.option-btn[data-correct="true"]');
+
+            // 禁用所有按钮
+            const allButtons = wordCardOptions.querySelectorAll('.option-btn');
+            allButtons.forEach(btn => {
+                btn.disabled = true;
+                if (btn.dataset.correct === 'true') {
+                    btn.classList.add('correct');
+                }
+            });
+
+            if (isCorrect) {
+                // 答对了
+                clickedBtn.classList.add('correct');
+                wordCardResult.textContent = '✅ 回答正确！操作成功！';
+                wordCardResult.className = 'result-message success';
+                wordCardResult.style.display = 'block';
+                
+                wordCardActionInfo.textContent = `即将执行：${pendingActionInfo}`;
+                wordCardActionInfo.style.display = 'block';
+
+                // 延迟执行回调，让用户看到结果
+                setTimeout(() => {
+                    if (pendingActionCallback) {
+                        pendingActionCallback();
+                        pendingActionCallback = null;
+                    }
+                    closeWordCard();
+                }, 800);
+            } else {
+                // 答错了
+                clickedBtn.classList.add('wrong');
+                wordCardResult.textContent = '❌ 回答错误！无法执行操作。';
+                wordCardResult.className = 'result-message failure';
+                wordCardResult.style.display = 'block';
+                
+                wordCardActionInfo.textContent = `操作失败：${pendingActionInfo}`;
+                wordCardActionInfo.style.display = 'block';
+
+                // 显示关闭按钮
+                wordCardCloseBtn.style.display = 'inline-block';
+                
+                // 清空回调
+                pendingActionCallback = null;
+            }
+        }
+
+        // 关闭单词卡片
+        function closeWordCard() {
+            wordCardOverlay.classList.remove('show');
+            pendingActionCallback = null;
+            pendingActionInfo = '';
+        }
+
+        // ============================================
+        // 包装按钮点击事件（学习模式需要先通过单词测试）
+        // ============================================
+
+        function handleAddWoodClick() {
+            if (gameMode === 'normal') {
+                addWood();
+            } else if (gameMode === 'learning') {
+                if (gameState.wood >= 1 && gameState.fireTime > 0) {
+                    showWordCard('添柴（消耗1木材，增加火堆时间）', addWood);
+                }
+            }
+        }
+
+        function handleAddIceClick() {
+            if (gameMode === 'normal') {
+                addIce();
+            } else if (gameMode === 'learning') {
+                if (gameState.fireTime <= config.iceAddThreshold && gameState.fireTime > 0 && gameState.canAddIce) {
+                    showWordCard('加冰块（获得5冰块，3秒后化为水源）', addIce);
+                }
+            }
+        }
+
+        function handleAddSurvivorClick() {
+            if (gameMode === 'normal') {
+                addSurvivor();
+            } else if (gameMode === 'learning') {
+                if (gameState.wood >= config.survivorCost) {
+                    showWordCard('招募幸存者（消耗10木材）', addSurvivor);
+                }
+            }
+        }
+
+        function handleUseHerbsClick() {
+            if (gameMode === 'normal') {
+                useHerbs();
+            } else if (gameMode === 'learning') {
+                if (gameState.herbs >= 1 && gameState.madness > 0) {
+                    showWordCard('使用草药（降低疯狂值）', useHerbs);
+                }
+            }
+        }
+
+        function handleBuildCabinClick() {
+            if (gameMode === 'normal') {
+                buildCabin();
+            } else if (gameMode === 'learning') {
+                if (!gameState.hasCabin && gameState.wood >= config.cabinCostWood && gameState.water >= config.cabinCostWater) {
+                    showWordCard('建造木屋（30木材 + 10水源）', buildCabin);
+                }
+            }
+        }
+
+        function handleBuildFarmClick() {
+            if (gameMode === 'normal') {
+                buildFarm();
+            } else if (gameMode === 'learning') {
+                if (!gameState.hasFarm && gameState.wood >= config.farmCostWood && gameState.water >= config.farmCostWater) {
+                    showWordCard('建造稻田（20木材 + 5水源）', buildFarm);
+                }
+            }
+        }
+
+        function handleTradeWaterWoodClick() {
+            if (gameMode === 'normal') {
+                tradeWaterForWood();
+            } else if (gameMode === 'learning') {
+                if (gameState.water >= config.waterToWoodRate) {
+                    showWordCard('交易：5水源 → 8木材', tradeWaterForWood);
+                }
+            }
+        }
+
+        function handleTradeWoodFoodClick() {
+            if (gameMode === 'normal') {
+                tradeWoodForFood(true);
+            } else if (gameMode === 'learning') {
+                if (gameState.wood >= config.tradeSmallWood) {
+                    showWordCard('交易：5木材 → 3食物', function() {
+                        tradeWoodForFood(true);
+                    });
+                }
+            }
+        }
+
+        // ============================================
+        // 绑定事件监听器
+        // ============================================
+
+        // 模式选择按钮
+        normalModeBtn.addEventListener('click', startNormalMode);
+        learningModeBtn.addEventListener('click', startLearningMode);
+
+        // 游戏操作按钮（使用包装函数）
+        addWoodBtn.addEventListener('click', handleAddWoodClick);
+        addIceBtn.addEventListener('click', handleAddIceClick);
+        addSurvivorBtn.addEventListener('click', handleAddSurvivorClick);
+        useHerbBtn.addEventListener('click', handleUseHerbsClick);
+        buildCabinBtn.addEventListener('click', handleBuildCabinClick);
+        buildFarmBtn.addEventListener('click', handleBuildFarmClick);
+        tradeWaterWoodBtn.addEventListener('click', handleTradeWaterWoodClick);
+        tradeWoodFoodBtn.addEventListener('click', handleTradeWoodFoodClick);
+
+        // 单词卡片关闭按钮
+        wordCardCloseBtn.addEventListener('click', closeWordCard);
+
+        // 重新开始按钮
+        restartBtn.addEventListener('click', function() {
+            gameOverScreen.style.display = 'none';
+            modeSelectionScreen.style.display = 'flex';
+            modeBadge.classList.add('hidden');
+            gameMode = null;
+            
+            if (gameLoop) {
+                clearInterval(gameLoop);
+                gameLoop = null;
+            }
+            
+            gameState = {
+                fireTime: 60,
+                wood: 10,
+                food: 10,
+                ice: 0,
+                water: 0,
+                herbs: 0,
+                survivors: 1,
+                sanity: 100,
+                loneliness: 85,
+                madness: 0,
+                day: 1,
+                isNight: false,
+                hasCabin: false,
+                hasFarm: false,
+                canAddIce: false,
+                prevFireTimeAboveThreshold: true,
+                dayCycleTimer: 0,
+                woodGatherTimer: 0,
+                survivorWoodTimer: 0,
+                foodConsumeTimer: 0,
+                eventTimer: 0,
+                sanityCheckTimer: 0,
+                lowSanityStealTimer: 0,
+                madnessCheckTimer: 0,
+                isGameOver: false,
+                iceQueue: []
+            };
+            
+            document.body.classList.remove('night');
+            dayIndicator.textContent = `第 ${gameState.day} 天 - 白天`;
+            dayIndicator.classList.remove('night');
+            dayIndicator.classList.add('day');
+            
+            latestEventEl.textContent = '选择游戏模式开始！';
+            eventList.innerHTML = '<div class="event-item">选择游戏模式开始！</div>';
+            gameOverScreen.style.display = 'none';
+            
+            updateDisplay();
+        });
+
+        // 游戏开始前不启动游戏循环，等待用户选择模式
+        updateDisplay();
+    </script>
+</body>
+</html>
